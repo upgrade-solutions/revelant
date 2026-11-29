@@ -2,7 +2,7 @@ import { perform } from '../dna/runtime'
 import type { ProfileItem } from '../domain/profileView'
 import { ConfidenceDots, DimensionChip, SimulatedBadge, SourceBadge, TierBadge } from './Badges'
 
-const constructLabels: Record<string, string> = {
+export const constructLabels: Record<string, string> = {
   extraversion: 'Extraversion',
   agreeableness: 'Agreeableness',
   conscientiousness: 'Conscientiousness',

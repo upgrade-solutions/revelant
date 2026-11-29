@@ -182,6 +182,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -194,7 +195,7 @@
             "roles-and-strategies",
             "life-context-story"
           ],
-          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. State is the 'now' layer in every dimension."
+          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances)."
         },
         {
           "name": "fundamentalQuestion",
@@ -210,9 +211,13 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
-          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups."
+          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups. Context: what-is-happening-now, what-am-i-responding-to, how-does-my-environment-shape-me, when-do-my-tendencies-shift."
         },
         {
           "name": "framework",
@@ -290,6 +295,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -302,7 +308,7 @@
             "roles-and-strategies",
             "life-context-story"
           ],
-          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. State is the 'now' layer in every dimension."
+          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances)."
         },
         {
           "name": "fundamentalQuestion",
@@ -318,9 +324,13 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
-          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups."
+          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups. Context: what-is-happening-now, what-am-i-responding-to, how-does-my-environment-shape-me, when-do-my-tendencies-shift."
         },
         {
           "name": "direction",
@@ -882,6 +892,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -894,7 +905,7 @@
             "roles-and-strategies",
             "life-context-story"
           ],
-          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. State is the 'now' layer in every dimension."
+          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances)."
         },
         {
           "name": "fundamentalQuestion",
@@ -910,9 +921,13 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
-          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups."
+          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups. Context: what-is-happening-now, what-am-i-responding-to, how-does-my-environment-shape-me, when-do-my-tendencies-shift."
         },
         {
           "name": "source",

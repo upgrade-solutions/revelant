@@ -24,11 +24,11 @@ Within, Between and Around describe a person **at one moment** (a snapshot). **T
 |---|---|---|---|---|
 | **Within** | State: mood, energy, stress | Dispositions: traits and temperament (emotional stability, conscientiousness, openness, strengths) | Motivations (needs, drives, goals, fears) · Values (principles, priorities) · Cognition (attention, interpretation, decision-making) | Identity: self-concept, personal narrative, roles |
 | **Between** | Relational state: closeness, tension, felt safety | Interpersonal orientation (broad): agreeableness, extraversion, honesty–humility | Interpersonal orientation (strategies): attachment, trust, closeness, conflict · Behavioral expression: observable action and communication | Relationship story |
-| **Around** | Situational state: the situation as perceived (DIAMONDS), demands, events | Situational signature: how much and how I shift across situations | Roles and strategies: roles, choosing and shaping situations | Life-context story |
+| **Around** | State: mood, arousal, stress, energy, momentary motivation · Context: the situation as perceived (DIAMONDS), demands, events | Context: when tendencies shift across situations (situational signature) | Context: roles, relationships, culture, incentives | Context: life-context story |
 
-In DNA, `component` uses these ids: `state`, `dispositions`, `motivations`, `values`, `cognition`, `identity`, `interpersonal-orientation`, `behavioral-expression`, `relationship-story`, `situational-signature`, `roles-and-strategies`, `life-context-story`.
+In DNA, `component` uses these ids: `state`, `context`, `dispositions`, `motivations`, `values`, `cognition`, `identity`, `interpersonal-orientation`, `behavioral-expression`, `relationship-story`, `situational-signature`, `roles-and-strategies`, `life-context-story`.
 
-**Aspects and fundamental questions:** Core and Circle are organized as aspects, each answering fundamental questions ("What drives me?", "How do I navigate disagreement and conflict?"). Every score, fact and insight names the question it helps answer (`fundamentalQuestion`). See `docs/content/aspects.md`.
+**Aspects and fundamental questions:** Core, Circle and Context are organized as aspects, each answering fundamental questions ("What drives me?", "How do I navigate disagreement and conflict?"). Every score, fact and insight names the question it helps answer (`fundamentalQuestion`). See `docs/content/aspects.md`.
 
 **From moments to patterns (Whole Trait Theory):** many States average out to Dispositions. How much a person shifts across situations is their situational signature. Both the average and the spread are stable characteristics.
 

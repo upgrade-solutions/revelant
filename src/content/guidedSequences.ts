@@ -2,7 +2,7 @@
 // measures. Facts derived from them are self-description with no evidence tier.
 import type { ProductId } from './copy'
 import type { ProfileFactValues } from '../dna/generated'
-import type { FundamentalQuestionId } from './aspects'
+import type { AspectId, FundamentalQuestionId } from './aspects'
 
 export type Dimension = 'within' | 'between' | 'around' | 'through'
 
@@ -19,7 +19,9 @@ export type Question = {
   text: string
   type: AnswerType
   options?: Option[]
-  /** The fundamental question this helps answer (docs/content/aspects.md). */
+  /** The aspect (DNA component) this question builds; every question has one (docs/content/aspects.md). */
+  aspect: AspectId
+  /** The fundamental question this helps answer (Core and Circle; docs/content/aspects.md). */
   leadsTo?: FundamentalQuestionId
 }
 
@@ -99,7 +101,7 @@ const opts = (pairs: [string, string][]): Option[] => pairs.map(([id, label]) =>
 
 const withinQuestions: Question[] = [
   {
-    id: 'wm-values',
+    id: 'wm-values', aspect: 'values',
     text: 'Which of these matter most to you right now?',
     type: { kind: 'multi', max: 3 },
     leadsTo: 'what-matters-to-me',
@@ -116,11 +118,11 @@ const withinQuestions: Question[] = [
       ['fairness', 'Fairness and caring for the wider world'],
     ]),
   },
-  { id: 'wm-autonomy', text: 'Lately, how free do you feel to make your own choices?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
-  { id: 'wm-competence', text: 'Lately, how capable do you feel at the things you do?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
-  { id: 'wm-relatedness', text: 'Lately, how connected do you feel to people who matter to you?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
+  { id: 'wm-autonomy', aspect: 'motivations', text: 'Lately, how free do you feel to make your own choices?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
+  { id: 'wm-competence', aspect: 'motivations', text: 'Lately, how capable do you feel at the things you do?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
+  { id: 'wm-relatedness', aspect: 'motivations', text: 'Lately, how connected do you feel to people who matter to you?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
   {
-    id: 'wm-energy',
+    id: 'wm-energy', aspect: 'dispositions',
     text: 'After a long day, what gives you energy back?',
     type: SINGLE,
     leadsTo: 'what-am-i-like',
@@ -134,7 +136,7 @@ const withinQuestions: Question[] = [
     ]),
   },
   {
-    id: 'wm-decide',
+    id: 'wm-decide', aspect: 'cognition',
     text: 'When you have an important decision to make, what do you lean on most?',
     type: SINGLE,
     leadsTo: 'how-do-i-see-the-world',
@@ -147,7 +149,7 @@ const withinQuestions: Question[] = [
     ]),
   },
   {
-    id: 'wm-chapter',
+    id: 'wm-chapter', aspect: 'identity',
     text: 'If this season of your life were a book chapter, what would you call it?',
     type: TEXT,
     leadsTo: 'who-am-i',
@@ -164,7 +166,7 @@ const needNames: Record<string, string> = {
 
 const betweenQuestions: Question[] = [
   {
-    id: 'bc-closeness',
+    id: 'bc-closeness', aspect: 'interpersonal-orientation',
     text: 'When someone starts getting close to you, you usually…',
     type: SINGLE,
     leadsTo: 'how-do-i-handle-closeness',
@@ -176,7 +178,7 @@ const betweenQuestions: Question[] = [
     ]),
   },
   {
-    id: 'bc-conflict',
+    id: 'bc-conflict', aspect: 'interpersonal-orientation',
     text: 'In a disagreement, your first move is usually to…',
     type: SINGLE,
     leadsTo: 'how-do-i-handle-conflict',
@@ -188,9 +190,9 @@ const betweenQuestions: Question[] = [
       ['quiet', 'Go quiet'],
     ]),
   },
-  { id: 'bc-repair', text: 'After a conflict, how easy is it for you to repair things?', type: scale('Very hard', 'Very easy') , leadsTo: 'how-do-i-handle-conflict' },
+  { id: 'bc-repair', aspect: 'interpersonal-orientation', text: 'After a conflict, how easy is it for you to repair things?', type: scale('Very hard', 'Very easy') , leadsTo: 'how-do-i-handle-conflict' },
   {
-    id: 'bc-cared-for',
+    id: 'bc-cared-for', aspect: 'interpersonal-orientation',
     text: 'You feel most cared for when someone…',
     type: { kind: 'multi', max: 2 },
     leadsTo: 'how-do-i-relate',
@@ -203,7 +205,7 @@ const betweenQuestions: Question[] = [
     ]),
   },
   {
-    id: 'bc-influence',
+    id: 'bc-influence', aspect: 'behavioral-expression',
     text: 'When you want to bring someone around to your view, you usually…',
     type: SINGLE,
     leadsTo: 'how-do-i-communicate',
@@ -217,7 +219,7 @@ const betweenQuestions: Question[] = [
     ]),
   },
   {
-    id: 'bc-group',
+    id: 'bc-group', aspect: 'behavioral-expression',
     text: 'In a group, you often find yourself…',
     type: { kind: 'multi', max: 2 },
     leadsTo: 'how-do-i-act-in-groups',
@@ -231,7 +233,7 @@ const betweenQuestions: Question[] = [
     ]),
   },
   {
-    id: 'bc-story',
+    id: 'bc-story', aspect: 'interpersonal-orientation',
     text: 'Finish the sentence: “With people, I’m the one who…”',
     type: TEXT,
     leadsTo: 'how-do-i-relate',
@@ -250,7 +252,7 @@ const toYou = (s: string) =>
 
 const aroundQuestions: Question[] = [
   {
-    id: 'as-season',
+    id: 'as-season', aspect: 'context', leadsTo: 'what-am-i-responding-to',
     text: 'Which best describes your season right now?',
     type: SINGLE,
     options: opts([
@@ -263,7 +265,7 @@ const aroundQuestions: Question[] = [
     ]),
   },
   {
-    id: 'as-best',
+    id: 'as-best', aspect: 'context', leadsTo: 'when-do-my-tendencies-shift',
     text: 'You tend to be at your best when there’s…',
     type: { kind: 'multi', max: 2 },
     options: opts([
@@ -276,7 +278,7 @@ const aroundQuestions: Question[] = [
     ]),
   },
   {
-    id: 'as-hard',
+    id: 'as-hard', aspect: 'context', leadsTo: 'when-do-my-tendencies-shift',
     text: 'Situations that bring out your hardest side usually have…',
     type: { kind: 'multi', max: 2 },
     options: opts([
@@ -288,9 +290,32 @@ const aroundQuestions: Question[] = [
       ['solitude', 'Too much time alone'],
     ]),
   },
-  { id: 'as-rest', text: 'How rested do you feel this season?', type: scale('Running on empty', 'Well rested') },
-  { id: 'as-story', text: 'What has life been asking of you lately?', type: TEXT },
+  { id: 'as-rest', aspect: 'state', leadsTo: 'what-is-happening-now', text: 'How rested do you feel this season?', type: scale('Running on empty', 'Well rested') },
+  {
+    id: 'as-pressure',
+    aspect: 'context',
+    leadsTo: 'how-does-my-environment-shape-me',
+    text: 'When the pressure around you gets heavy, you tend to become more…',
+    type: SINGLE,
+    options: opts([
+      ['focused', 'Focused and decisive'],
+      ['rigid', 'Rigid or perfectionistic'],
+      ['scattered', 'Scattered'],
+      ['withdrawn', 'Withdrawn'],
+      ['short', 'Short with people'],
+      ['steady', 'About the same as usual'],
+    ]),
+  },
+  { id: 'as-story', aspect: 'context', leadsTo: 'what-am-i-responding-to', text: 'What has life been asking of you lately?', type: TEXT },
 ]
+
+const pressureWords: Record<string, string> = {
+  focused: 'focused and decisive',
+  rigid: 'rigid or perfectionistic',
+  scattered: 'scattered',
+  withdrawn: 'withdrawn',
+  short: 'short with people',
+}
 
 const restWords = ['running on empty', 'low on rest', 'somewhat rested', 'fairly rested', 'well rested']
 
@@ -298,7 +323,7 @@ const restWords = ['running on empty', 'low on rest', 'somewhat rested', 'fairly
 
 const throughQuestions: Question[] = [
   {
-    id: 'tp-where',
+    id: 'tp-where', aspect: 'motivations',
     text: 'Where would you most like to grow right now?',
     type: SINGLE,
     options: opts([
@@ -308,7 +333,7 @@ const throughQuestions: Question[] = [
     ]),
   },
   {
-    id: 'tp-direction',
+    id: 'tp-direction', aspect: 'motivations',
     text: 'Is that more about…',
     type: SINGLE,
     options: opts([
@@ -316,9 +341,9 @@ const throughQuestions: Question[] = [
       ['outward', 'Responding in ways that land the way I mean'],
     ]),
   },
-  { id: 'tp-switchback', text: 'Think of a hard stretch you came through. What helped you get through it?', type: TEXT },
+  { id: 'tp-switchback', aspect: 'identity', text: 'Think of a hard stretch you came through. What helped you get through it?', type: TEXT },
   {
-    id: 'tp-pace',
+    id: 'tp-pace', aspect: 'motivations',
     text: 'What pace of growth suits you?',
     type: SINGLE,
     options: opts([
@@ -444,7 +469,7 @@ export const sequences: Sequence[] = [
       if (story) {
         out.push({
           statement: `With people, you're the one who ${lowerFirst(story)}.`,
-          dimension: 'between', layer: 'narrative', component: 'relationship-story', fundamentalQuestion: 'how-do-i-relate', confidence: 'medium',
+          dimension: 'between', layer: 'narrative', component: 'interpersonal-orientation', fundamentalQuestion: 'how-do-i-relate', confidence: 'medium',
         })
       }
       return out
@@ -455,7 +480,7 @@ export const sequences: Sequence[] = [
     dimension: 'around',
     product: 'context',
     title: 'Your season',
-    intro: 'Five questions about the season you’re in and the situations that bring out your best.',
+    intro: 'Six questions about how you are right now, what’s around you, and how your surroundings shape you.',
     questions: aroundQuestions,
     facts(answers) {
       const r = makeReader(aroundQuestions, answers)
@@ -464,30 +489,46 @@ export const sequences: Sequence[] = [
       if (season) {
         out.push({
           statement: `You'd describe this season as ${lowerFirst(season)}.`,
-          dimension: 'around', layer: 'state', component: 'state', confidence: 'medium',
+          dimension: 'around', layer: 'state', component: 'context', fundamentalQuestion: 'what-am-i-responding-to', confidence: 'medium',
         })
       }
       const best = r.labels('as-best')
       const hard = r.labels('as-hard')
-      if (best && hard) {
+      if (best || hard) {
         const fmt = (xs: string[]) => listOf(xs.map((x) => toYou(lowerFirst(x))))
+        const statement =
+          best && hard
+            ? `You tend to do your best when there's ${fmt(best)}, and find it harder when there's ${fmt(hard)}.`
+            : best
+              ? `You tend to do your best when there's ${fmt(best)}.`
+              : `You tend to find it harder when there's ${fmt(hard!)}.`
         out.push({
-          statement: `You tend to do your best when there's ${fmt(best)}, and find it harder when there's ${fmt(hard)}.`,
-          dimension: 'around', layer: 'trait', component: 'situational-signature', confidence: 'low',
+          statement,
+          dimension: 'around', layer: 'trait', component: 'context', fundamentalQuestion: 'when-do-my-tendencies-shift', confidence: 'low',
+        })
+      }
+      const pressure = r.choice('as-pressure')
+      if (pressure) {
+        out.push({
+          statement:
+            pressure === 'steady'
+              ? 'When the pressure around you gets heavy, you tend to stay about the same as usual.'
+              : `When the pressure around you gets heavy, you tend to become more ${pressureWords[pressure]}.`,
+          dimension: 'around', layer: 'trait', component: 'context', fundamentalQuestion: 'how-does-my-environment-shape-me', confidence: 'medium',
         })
       }
       const rest = r.rating('as-rest')
       if (rest !== undefined) {
         out.push({
           statement: `You feel ${restWords[rest - 1]} this season.`,
-          dimension: 'around', layer: 'state', component: 'state', confidence: 'medium',
+          dimension: 'around', layer: 'state', component: 'state', fundamentalQuestion: 'what-is-happening-now', confidence: 'medium',
         })
       }
       const story = r.text('as-story')
       if (story) {
         out.push({
           statement: `Lately, life has been asking you to ${lowerFirst(story)}.`,
-          dimension: 'around', layer: 'narrative', component: 'life-context-story', confidence: 'medium',
+          dimension: 'around', layer: 'narrative', component: 'context', fundamentalQuestion: 'what-am-i-responding-to', confidence: 'medium',
         })
       }
       return out

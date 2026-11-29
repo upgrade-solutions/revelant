@@ -79,26 +79,31 @@ First-person option labels become second person in facts ("my" → "your", "me" 
 **Hand-off:** after bc-conflict, offer "Turn this into a repair plan" (pre-fills `draft-repair-plan`).
 
 ## Sequence `around-your-season` (Around · Context)
-| id | Question | Type | Options |
-|---|---|---|---|
-| as-season | Which best describes your season right now? | single | building: Building something · steady: Steady · stretched: Stretched thin · starting-over: Starting over · recovering: Recovering · exploring: Exploring |
-| as-best | You tend to be at your best when there's… | multi:2 | duty: Clear work to do · intellect: Ideas to dig into · adversity: A challenge to overcome · positivity: Warmth and good news · sociality: People around · solitude: Quiet time on my own |
-| as-hard | Situations that bring out your hardest side usually have… | multi:2 | duty: Too many demands · negativity: Tension or criticism · deception: Hidden agendas · adversity: Things going wrong · sociality: Too many people · solitude: Too much time alone |
-| as-rest | How rested do you feel this season? | scale | 1 Running on empty … 5 Well rested |
-| as-story | What has life been asking of you lately? | text | |
+Every question leads to one of Context's fundamental questions (`docs/content/aspects.md`).
 
-| Fact template | Needs | Placement |
-|---|---|---|
-| "You'd describe this season as {answer, lowercased}." | as-season | around / state / state |
-| "You tend to do your best when there's {a} and {b}, and find it harder when there's {c} and {d}." | as-best, as-hard | around / trait / situational-signature |
-| "You feel {running on empty / low on rest / somewhat rested / fairly rested / well rested} this season." | as-rest | around / state / state |
-| "Lately, life has been asking you to {text}." | as-story | around / narrative / life-context-story |
+| id | Question | Type | Aspect · helps answer | Options |
+|---|---|---|---|---|
+| as-season | Which best describes your season right now? | single | Context · What circumstances am I responding to? | building: Building something · steady: Steady · stretched: Stretched thin · starting-over: Starting over · recovering: Recovering · exploring: Exploring |
+| as-best | You tend to be at your best when there's… | multi:2 | Context · Under what conditions do particular tendencies become more or less pronounced? | duty: Clear work to do · intellect: Ideas to dig into · adversity: A challenge to overcome · positivity: Warmth and good news · sociality: People around · solitude: Quiet time on my own |
+| as-hard | Situations that bring out your hardest side usually have… | multi:2 | Context · Under what conditions…? | duty: Too many demands · negativity: Tension or criticism · deception: Hidden agendas · adversity: Things going wrong · sociality: Too many people · solitude: Too much time alone |
+| as-rest | How rested do you feel this season? | scale | State · What is happening within me right now? | 1 Running on empty … 5 Well rested |
+| as-pressure | When the pressure around you gets heavy, you tend to become more… | single | Context · How does my environment influence my behavior? | focused: Focused and decisive · rigid: Rigid or perfectionistic · scattered: Scattered · withdrawn: Withdrawn · short: Short with people · steady: About the same as usual |
+| as-story | What has life been asking of you lately? | text | Context · What circumstances am I responding to? | |
+
+| Fact template | Needs | Placement (dimension / layer / aspect) | Fundamental question |
+|---|---|---|---|
+| "You'd describe this season as {answer, lowercased}." | as-season | around / state / context | what-am-i-responding-to |
+| "You tend to do your best when there's {a} and {b}, and find it harder when there's {c} and {d}." With only one side answered: "You tend to do your best when there's {a}." or "You tend to find it harder when there's {c}." | as-best and/or as-hard | around / trait / context | when-do-my-tendencies-shift |
+| "You feel {running on empty / low on rest / somewhat rested / fairly rested / well rested} this season." | as-rest | around / state / state | what-is-happening-now |
+| "When the pressure around you gets heavy, you tend to become more {answer, lowercased}." ("About the same as usual" reads "you tend to stay about the same as usual".) | as-pressure | around / trait / context | how-does-my-environment-shape-me |
+| "Lately, life has been asking you to {text}." | as-story | around / narrative / context | what-am-i-responding-to |
 
 **Hand-offs:**
 - **Rest bar in Your season:** this sequence can supply the Rest bar (design decision D2, option c).
 - **Comparison with check-ins:** once enough check-ins exist, compare as-best and as-hard with the computed signature. Agreement raises confidence; a mismatch is shown as "worth exploring".
 
 ## Sequence `through-your-path` (Through · Course)
+Course's aspects are provisional: tp-where, tp-direction and tp-pace land on Growth direction (`motivations`); tp-switchback lands on Growth story (`identity`).
 | id | Question | Type | Options |
 |---|---|---|---|
 | tp-where | Where would you most like to grow right now? | single | within: Understanding myself · between: How I relate to people · around: How I handle my circumstances |

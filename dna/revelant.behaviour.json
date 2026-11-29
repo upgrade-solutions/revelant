@@ -444,6 +444,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -470,7 +471,11 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
           "required": false
         },
@@ -641,6 +646,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -667,7 +673,11 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
           "required": false
         },
@@ -871,6 +881,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -897,7 +908,11 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
           "required": false
         },
@@ -1305,6 +1320,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -1331,7 +1347,11 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
           "required": false
         },
@@ -1504,6 +1524,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -1530,7 +1551,11 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
           "required": false
         },
@@ -1608,6 +1633,7 @@
           "type": "enum",
           "values": [
             "state",
+            "context",
             "dispositions",
             "motivations",
             "values",
@@ -1634,7 +1660,11 @@
             "how-do-i-handle-closeness",
             "how-do-i-handle-conflict",
             "how-do-i-communicate",
-            "how-do-i-act-in-groups"
+            "how-do-i-act-in-groups",
+            "what-is-happening-now",
+            "what-am-i-responding-to",
+            "how-does-my-environment-shape-me",
+            "when-do-my-tendencies-shift"
           ],
           "required": false
         },

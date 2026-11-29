@@ -25,12 +25,19 @@ export type FundamentalQuestion = {
 
 export type ProductAspects = {
   product: ProductId
+  /** The DNA dimension this product covers. */
+  dimension: 'within' | 'between' | 'around' | 'through'
   aspects: Aspect[]
   questions: FundamentalQuestion[]
+  /** Not yet defined by Tim: taken from the existing grid until they are. */
+  provisional?: boolean
+  /** For two-aspect products: how the pair reads side by side. */
+  pairLabels?: [string, string]
 }
 
 export const coreAspects: ProductAspects = {
   product: 'core',
+  dimension: 'within',
   aspects: [
     {
       id: 'dispositions',
@@ -78,6 +85,8 @@ export const coreAspects: ProductAspects = {
 
 export const circleAspects: ProductAspects = {
   product: 'circle',
+  dimension: 'between',
+  pairLabels: ['how you relate', 'what others see'],
   aspects: [
     {
       id: 'interpersonal-orientation',
@@ -106,12 +115,68 @@ export const circleAspects: ProductAspects = {
   ],
 }
 
-export const productAspects: Partial<Record<ProductId, ProductAspects>> = {
-  core: coreAspects,
-  circle: circleAspects,
+// Context (Around · Contextual). State is the person's temporary condition;
+// context is the surrounding circumstances. Neither alone defines personality:
+// a conscientious person may be organized when supported and rigid under
+// extreme pressure.
+export const contextAspects: ProductAspects = {
+  product: 'context',
+  dimension: 'around',
+  pairLabels: ['within you, for now', 'around you'],
+  aspects: [
+    {
+      id: 'state',
+      name: 'State',
+      layer: 'state',
+      definition:
+        "Temporary conditions that influence a person's functioning, such as mood, emotional arousal, stress, energy, and momentary motivation.",
+    },
+    {
+      id: 'context',
+      name: 'Context',
+      layer: 'adaptation',
+      definition:
+        'External circumstances, including relationships, culture, social roles, environmental demands, incentives, and life circumstances.',
+    },
+  ],
+  questions: [
+    { id: 'what-is-happening-now', text: 'What is happening within me right now?', aspect: 'state' },
+    { id: 'what-am-i-responding-to', text: 'What circumstances am I responding to?', aspect: 'context' },
+    { id: 'how-does-my-environment-shape-me', text: 'How does my environment influence my behavior?', aspect: 'context' },
+    {
+      id: 'when-do-my-tendencies-shift',
+      text: 'Under what conditions do particular tendencies become more or less pronounced?',
+      aspect: 'context',
+    },
+  ],
 }
 
-export const fundamentalQuestions: FundamentalQuestion[] = [...coreAspects.questions, ...circleAspects.questions]
+// Provisional: Course doesn't have agreed aspects yet. Until it does, it uses
+// the components its guided questions already land on.
+export const courseAspects: ProductAspects = {
+  product: 'course',
+  dimension: 'through',
+  provisional: true,
+  pairLabels: ['where you’re heading', 'what has carried you'],
+  aspects: [
+    { id: 'motivations', name: 'Growth direction', layer: 'adaptation', definition: 'Where you want to grow, in which direction, and at what pace.' },
+    { id: 'identity', name: 'Growth story', layer: 'narrative', definition: 'What has carried you through hard stretches before.' },
+  ],
+  questions: [],
+}
+
+export const productAspects: Record<ProductId, ProductAspects> = {
+  core: coreAspects,
+  circle: circleAspects,
+  context: contextAspects,
+  course: courseAspects,
+}
+
+export const fundamentalQuestions: FundamentalQuestion[] = [
+  ...coreAspects.questions,
+  ...circleAspects.questions,
+  ...contextAspects.questions,
+]
 
 export const questionById = Object.fromEntries(fundamentalQuestions.map((q) => [q.id, q])) as Record<
   FundamentalQuestionId,
@@ -119,7 +184,7 @@ export const questionById = Object.fromEntries(fundamentalQuestions.map((q) => [
 >
 
 export const aspectById = Object.fromEntries(
-  [...coreAspects.aspects, ...circleAspects.aspects].map((a) => [a.id, a]),
+  [...coreAspects.aspects, ...circleAspects.aspects, ...contextAspects.aspects].map((a) => [a.id, a]),
 ) as Partial<Record<AspectId, Aspect>>
 
 /** The fundamental question an aspect answers, when it answers exactly one (all of Core). */

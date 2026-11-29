@@ -28,7 +28,11 @@ const byStatement: [string, Placement][] = [
   ['When someone gets close', { fundamentalQuestion: 'how-do-i-handle-closeness' }],
   ['In a disagreement', { fundamentalQuestion: 'how-do-i-handle-conflict' }],
   ['You feel most cared for', { fundamentalQuestion: 'how-do-i-relate' }],
-  ["With people, you're the one", { fundamentalQuestion: 'how-do-i-relate' }],
+  ["With people, you're the one", { component: 'interpersonal-orientation', fundamentalQuestion: 'how-do-i-relate' }],
+  ["You'd describe this season as", { component: 'context', fundamentalQuestion: 'what-am-i-responding-to' }],
+  ['You tend to do your best when', { component: 'context', fundamentalQuestion: 'when-do-my-tendencies-shift' }],
+  ['You feel ', { component: 'state', fundamentalQuestion: 'what-is-happening-now' }],
+  ['Lately, life has been asking you', { component: 'context', fundamentalQuestion: 'what-am-i-responding-to' }],
 ]
 
 function placementFor(values: Record<string, unknown>): Placement {
@@ -44,18 +48,33 @@ function placementFor(values: Record<string, unknown>): Placement {
   return {}
 }
 
+// Components that no longer hold guided answers (they moved onto aspects).
+const LEGACY = new Set([OLD, 'relationship-story', 'situational-signature', 'life-context-story'])
+
 function migrateRecord<R extends DnaRecord>(rec: R): R {
   const v = rec.values as Record<string, unknown>
-  const needsComponent = v.component === OLD
-  const needsQuestion =
-    v.fundamentalQuestion === undefined && (v.dimension === 'within' || v.dimension === 'between')
-  if (!needsComponent && !needsQuestion) return rec
   const p = placementFor(v)
+  const isGuided = v.source === 'guided'
+  // Guided answers once placed on 'state' now land on their aspect (the needs and season templates).
+  const legacy = LEGACY.has(String(v.component)) || (isGuided && v.component === 'state')
   const next: Record<string, unknown> = { ...v }
-  if (needsComponent) next.component = p.component ?? 'motivations'
-  if (needsComponent && p.layer) next.layer = p.layer
-  if (needsQuestion && p.fundamentalQuestion) next.fundamentalQuestion = p.fundamentalQuestion
-  return { ...rec, values: next as R['values'] }
+  let changed = false
+  if (legacy && p.component && p.component !== v.component) {
+    next.component = p.component
+    changed = true
+  } else if (v.component === OLD) {
+    next.component = 'motivations'
+    changed = true
+  }
+  if (legacy && p.layer && p.layer !== v.layer) {
+    next.layer = p.layer
+    changed = true
+  }
+  if (v.fundamentalQuestion === undefined && p.fundamentalQuestion && v.dimension !== 'through') {
+    next.fundamentalQuestion = p.fundamentalQuestion
+    changed = true
+  }
+  return changed ? { ...rec, values: next as R['values'] } : rec
 }
 
 /** Returns the same store object when nothing needs migrating. */

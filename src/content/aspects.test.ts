@@ -1,4 +1,4 @@
-import { circleAspects, coreAspects, fundamentalQuestions, questionById } from './aspects'
+import { circleAspects, contextAspects, coreAspects, fundamentalQuestions, productAspects, questionById } from './aspects'
 import { sequences, sequenceById, type Answer } from './guidedSequences'
 import { importSamples } from './importSamples'
 import { mapImport } from './importMapping'
@@ -10,18 +10,33 @@ const dnaEnum = (entity: string, attr: string) =>
 describe('aspects and fundamental questions', () => {
   it('match the DNA enums', () => {
     expect(fundamentalQuestions.map((q) => q.id).sort()).toEqual([...dnaEnum('profile-fact', 'fundamentalQuestion')].sort())
-    for (const a of [...coreAspects.aspects, ...circleAspects.aspects]) {
+    for (const a of [...coreAspects.aspects, ...circleAspects.aspects, ...contextAspects.aspects]) {
       expect(dnaEnum('profile-fact', 'component')).toContain(a.id)
     }
   })
 
-  it('every Core and Circle fundamental question has a guided question leading to it', () => {
+  it('every guided question connects to one of its product’s aspects (and, where defined, a fundamental question on that aspect)', () => {
+    for (const seq of sequences) {
+      const pa = productAspects[seq.product]
+      const ids = pa.aspects.map((a) => a.id)
+      for (const q of seq.questions) {
+        expect(ids, `${seq.id} / ${q.id}`).toContain(q.aspect)
+        if (pa.questions.length) {
+          expect(q.leadsTo, q.id).toBeDefined()
+          expect(questionById[q.leadsTo!].aspect, q.id).toBe(q.aspect)
+        }
+      }
+    }
+  })
+
+  it('every fundamental question has a guided question leading to it', () => {
     const led = new Set(sequences.flatMap((s) => s.questions.map((q) => q.leadsTo)).filter(Boolean))
     for (const q of fundamentalQuestions) expect(led, q.id).toContain(q.id)
   })
 
   it('answering everything yields a fact for every fundamental question, on its aspect', () => {
-    for (const id of ['within-what-matters', 'between-how-i-connect']) {
+    const byId = { 'within-what-matters': coreAspects, 'between-how-i-connect': circleAspects, 'around-your-season': contextAspects }
+    for (const [id, pa] of Object.entries(byId)) {
       const seq = sequenceById[id]!
       const answers: Record<string, Answer> = {}
       for (const q of seq.questions) {
@@ -30,12 +45,8 @@ describe('aspects and fundamental questions', () => {
       }
       const facts = seq.facts(answers)
       const covered = new Set(facts.map((f) => f.fundamentalQuestion))
-      for (const q of (id.startsWith('within') ? coreAspects : circleAspects).questions) expect(covered, q.id).toContain(q.id)
-      for (const f of facts) {
-        const fq = questionById[f.fundamentalQuestion!]
-        // relationship-story is kept for the Between narrative layer (see aspects.md).
-        if (f.component !== 'relationship-story') expect(f.component).toBe(fq.aspect)
-      }
+      for (const q of pa.questions) expect(covered, q.id).toContain(q.id)
+      for (const f of facts) expect(f.component).toBe(questionById[f.fundamentalQuestion!].aspect)
     }
   })
 
