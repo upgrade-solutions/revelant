@@ -3,6 +3,7 @@
 // one replaces whatever is on this device.
 import timJson from '../fixtures/people/tim.json'
 import mercyJson from '../fixtures/people/mercy.json'
+import edenJson from '../fixtures/people/eden.json'
 import { perform } from '../dna/runtime'
 import { parseImportFile, type ImportFile } from '../content/importMapping'
 import { sequenceById, type Answer } from '../content/guidedSequences'
@@ -30,7 +31,7 @@ function asRun(json: unknown): PersonRun {
   return run
 }
 
-export const people: PersonRun[] = [asRun(timJson), asRun(mercyJson)]
+export const people: PersonRun[] = [asRun(timJson), asRun(mercyJson), asRun(edenJson)]
 
 export type LoadOutcome = { ok: true; profileId: string } | { ok: false; message: string }
 

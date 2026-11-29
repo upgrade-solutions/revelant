@@ -103,6 +103,28 @@ describe('people fixtures (DNA runs)', () => {
     expect(items[0]).toMatchObject({ tier: 'C', reflectionOnly: true, simulated: true, confidence: 'low' })
   })
 
+  it('Eden: Enneagram 5w4 plus sample guided answers across Core, Circle and Context', () => {
+    const r = loadPerson(people.find((p) => p.id === 'eden')!)
+    if (!r.ok) throw new Error(r.message)
+    const items = profileItems(load())
+    expect(items.map((i) => i.text)).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(/^Enneagram type 5w4 \(imported\)/),
+        'What matters most to you right now: being good at what you do, new experiences and challenge and caring for the people close to you.',
+        'After a long day, moving your body gives you energy back.',
+        'For important decisions, you lean most on the facts and evidence.',
+        'You\'d call this chapter of your life “Getting ready for chemical engineering”.',
+        'In a disagreement, your first move is to talk it through right away.',
+        'When you want to bring someone around, you tend to lay out your reasons.',
+        "With people, you're the one who finds the right words, and keeps a small circle of close friends.",
+        "You tend to do your best when there's ideas to dig into and a challenge to overcome.",
+        'Lately, life has been asking you to get ready for college and chemical engineering.',
+      ]),
+    )
+    // Every guided fact lands on an aspect and a fundamental question.
+    for (const i of items.filter((x) => x.source === 'guided')) expect(i.fundamentalQuestion).toBeDefined()
+  })
+
   it('loading a person replaces what was on the device', () => {
     loadPerson(people[0]!)
     loadPerson(people[1]!)
