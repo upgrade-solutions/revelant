@@ -29,3 +29,9 @@ Each tester's data lives in their own browser, under that URL's origin. A new ng
 
 ## Privacy, in one line
 No accounts, no server, no analytics. Settings › Clear all data erases everything.
+
+## Deploying (GitHub Pages)
+`.github/workflows/deploy.yml` tests, builds and publishes `dist/` on every push to `main`. In the repo's Settings › Pages, set **Source** to **GitHub Actions**.
+- The build uses relative asset paths (`base: './'`) and `HashRouter`, so it works at any Pages URL with no rewrites.
+- Each visitor's data lives in their own browser, under the Pages origin.
+- `@dna/ui-library` is referenced from a local checkout that CI doesn't have. Its reference test is skipped there, and the app doesn't import the library yet. Before app code imports it, give CI a way to get it (a published package or a checkout step).

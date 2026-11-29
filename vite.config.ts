@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -14,7 +15,14 @@ const uiLibrary = fileURLToPath(
   new URL('../../dna-codes/dna-codes-platform/packages/ui-library/', import.meta.url),
 )
 
+// Not present on CI (GitHub Pages builds). The app doesn't import the library
+// yet; once it does, CI needs a way to get it (see README → Deploying).
+const hasUiLibrary = existsSync(uiLibrary)
+
 export default defineConfig({
+  // Relative asset paths, so the build works under any GitHub Pages repo path.
+  // Routing uses HashRouter, so no server rewrites are needed.
+  base: './',
   plugins: [react()],
   resolve: {
     alias: [
@@ -31,5 +39,6 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
+    exclude: hasUiLibrary ? [] : ['src/ui/uiLibrary.test.tsx'],
   },
 })

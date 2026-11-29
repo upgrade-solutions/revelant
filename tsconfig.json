@@ -32,5 +32,8 @@
   },
   "include": [
     "src"
+  ],
+  "exclude": [
+    "src/ui/uiLibrary.test.tsx"
   ]
 }
