@@ -20,7 +20,7 @@ People have often taken other personality tests already. Importing lets them bri
    - `map-score` for each numeric score from a Tier A or B framework (`source: imported`)
    - `map-fact` for each non-numeric finding (`source: imported`)
    - for item answers from an open instrument: `attach-answers` (origin `imported`), then `answer-item` × n as the guide, then `complete-assessment` as the guide. That assessment then runs through the normal scoring flow (`add-score` × 5, `publish-results`).
-3. **`finish-mapping`** → `mapped`.
+3. **`finish-mapping`** → `mapped`. The external-result keeps what was imported for type and strength frameworks: `typeCode`, `wings` and `themes`.
 4. **Review screen** → `accept-import` or `discard-import`.
 
 ## Entry formats

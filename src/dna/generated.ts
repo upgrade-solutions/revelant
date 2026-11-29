@@ -208,6 +208,8 @@ export interface RestStopValues {
 
 /** One run through a guided sequence of questions, asked inline in the app, that builds out the personal intelligence profile. */
 export interface GuidedSessionValues {
+  /** The person answering. Set by start-guided-session. */
+  profile?: string
   /** The sequence id in docs/content/guided-sequences.md, for example within-what-matters. */
   sequence?: string
   dimension?: 'within' | 'between' | 'around' | 'through'
@@ -255,6 +257,8 @@ export type ProfileFactState = 'proposed' | 'confirmed' | 'removed'
 
 /** Results (and, for open instruments, item answers) the person brings in from another personality test. Simulated in the prototype: nothing is fetched or verified. */
 export interface ExternalResultValues {
+  /** The person this result belongs to. Set by import-result. */
+  profile?: string
   framework?: 'big-five' | 'hexaco' | 'mbti-style' | 'enneagram' | 'disc' | 'cliftonstrengths' | 'via' | 'attachment' | 'other'
   /** Where the person took it, as they name it. */
   providerName?: string
@@ -262,6 +266,12 @@ export interface ExternalResultValues {
   takenAt?: string
   /** The result as entered, in short form, for example Type 4w5 or ENFP (E 62%). */
   summary?: string
+  /** The type as imported, for type frameworks: an Enneagram number, a four-letter code, DISC letters, or an attachment style label. */
+  typeCode?: string
+  /** Enneagram wing(s) as imported. More than one when the person isn't sure (8w7 or 8w9). */
+  wings?: string[]
+  /** Strength or theme names as imported (VIA, CliftonStrengths), top five at most. Names only. */
+  themes?: string[]
   /** Always true in the prototype. */
   isSimulated?: boolean
   status: 'received' | 'mapped' | 'accepted' | 'discarded'
@@ -561,6 +571,9 @@ export interface ImportResultInput {
   format: 'file' | 'paste' | 'manual' | 'sample'
   takenAt?: string
   summary: string
+  typeCode?: string
+  wings?: string[]
+  themes?: string[]
   isSimulated: boolean
 }
 

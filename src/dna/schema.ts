@@ -25,11 +25,20 @@ export interface DnaAttribute {
   initial?: string
 }
 
+/** A named particular of an entity (structure/v1). Revelant keeps its sample people here. */
+export interface DnaInstance {
+  id: string
+  name: string
+  description?: string
+  values?: Record<string, unknown>
+}
+
 export interface DnaEntity {
   id: string
   name: string
   description?: string
   attributes: DnaAttribute[]
+  instances?: DnaInstance[]
 }
 
 export interface DnaRelationship {

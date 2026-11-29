@@ -48,6 +48,44 @@
           ],
           "initial": "onboarding"
         }
+      ],
+      "instances": [
+        {
+          "id": "tim",
+          "name": "Tim",
+          "description": "Enneagram 5w4 · CliftonStrengths: Relator, Learner, Achiever, Belief",
+          "values": {
+            "displayName": "Tim",
+            "isSample": true,
+            "ageConfirmed": true,
+            "noticeAcknowledged": true,
+            "status": "active"
+          }
+        },
+        {
+          "id": "mercy",
+          "name": "Mercy",
+          "description": "Enneagram 8, wing 7 or 9 (not settled yet)",
+          "values": {
+            "displayName": "Mercy",
+            "isSample": true,
+            "ageConfirmed": true,
+            "noticeAcknowledged": true,
+            "status": "active"
+          }
+        },
+        {
+          "id": "eden",
+          "name": "Eden",
+          "description": "Enneagram 5w4 · articulate writer, athlete, persuasive; heading toward chemical engineering",
+          "values": {
+            "displayName": "Eden",
+            "isSample": true,
+            "ageConfirmed": true,
+            "noticeAcknowledged": true,
+            "status": "active"
+          }
+        }
       ]
     },
     {
@@ -771,6 +809,13 @@
       "description": "One run through a guided sequence of questions, asked inline in the app, that builds out the personal intelligence profile.",
       "attributes": [
         {
+          "name": "profile",
+          "type": "reference",
+          "entity": "profile",
+          "required": false,
+          "description": "The person answering. Set by start-guided-session."
+        },
+        {
           "name": "sequence",
           "type": "string",
           "key": true,
@@ -802,6 +847,38 @@
             "abandoned"
           ],
           "initial": "in-progress"
+        }
+      ],
+      "instances": [
+        {
+          "id": "eden-within-what-matters",
+          "name": "Eden: within-what-matters",
+          "values": {
+            "profile": "eden",
+            "sequence": "within-what-matters",
+            "dimension": "within",
+            "status": "profiled"
+          }
+        },
+        {
+          "id": "eden-between-how-i-connect",
+          "name": "Eden: between-how-i-connect",
+          "values": {
+            "profile": "eden",
+            "sequence": "between-how-i-connect",
+            "dimension": "between",
+            "status": "profiled"
+          }
+        },
+        {
+          "id": "eden-around-your-season",
+          "name": "Eden: around-your-season",
+          "values": {
+            "profile": "eden",
+            "sequence": "around-your-season",
+            "dimension": "around",
+            "status": "profiled"
+          }
         }
       ]
     },
@@ -844,6 +921,104 @@
           "name": "skipped",
           "type": "boolean",
           "required": false
+        }
+      ],
+      "instances": [
+        {
+          "id": "eden-wm-values",
+          "name": "Eden: wm-values",
+          "values": {
+            "session": "eden-within-what-matters",
+            "questionId": "wm-values",
+            "choices": [
+              "achievement",
+              "stimulation",
+              "care"
+            ]
+          }
+        },
+        {
+          "id": "eden-wm-energy",
+          "name": "Eden: wm-energy",
+          "values": {
+            "session": "eden-within-what-matters",
+            "questionId": "wm-energy",
+            "choices": [
+              "moving"
+            ]
+          }
+        },
+        {
+          "id": "eden-wm-decide",
+          "name": "Eden: wm-decide",
+          "values": {
+            "session": "eden-within-what-matters",
+            "questionId": "wm-decide",
+            "choices": [
+              "evidence"
+            ]
+          }
+        },
+        {
+          "id": "eden-wm-chapter",
+          "name": "Eden: wm-chapter",
+          "values": {
+            "session": "eden-within-what-matters",
+            "questionId": "wm-chapter",
+            "text": "Getting ready for chemical engineering"
+          }
+        },
+        {
+          "id": "eden-bc-conflict",
+          "name": "Eden: bc-conflict",
+          "values": {
+            "session": "eden-between-how-i-connect",
+            "questionId": "bc-conflict",
+            "choices": [
+              "talk-now"
+            ]
+          }
+        },
+        {
+          "id": "eden-bc-influence",
+          "name": "Eden: bc-influence",
+          "values": {
+            "session": "eden-between-how-i-connect",
+            "questionId": "bc-influence",
+            "choices": [
+              "reasons"
+            ]
+          }
+        },
+        {
+          "id": "eden-bc-story",
+          "name": "Eden: bc-story",
+          "values": {
+            "session": "eden-between-how-i-connect",
+            "questionId": "bc-story",
+            "text": "finds the right words, and keeps a small circle of close friends"
+          }
+        },
+        {
+          "id": "eden-as-best",
+          "name": "Eden: as-best",
+          "values": {
+            "session": "eden-around-your-season",
+            "questionId": "as-best",
+            "choices": [
+              "intellect",
+              "adversity"
+            ]
+          }
+        },
+        {
+          "id": "eden-as-story",
+          "name": "Eden: as-story",
+          "values": {
+            "session": "eden-around-your-season",
+            "questionId": "as-story",
+            "text": "get ready for college and chemical engineering"
+          }
         }
       ]
     },
@@ -982,6 +1157,13 @@
       "description": "Results (and, for open instruments, item answers) the person brings in from another personality test. Simulated in the prototype: nothing is fetched or verified.",
       "attributes": [
         {
+          "name": "profile",
+          "type": "reference",
+          "entity": "profile",
+          "required": false,
+          "description": "The person this result belongs to. Set by import-result."
+        },
+        {
           "name": "framework",
           "type": "enum",
           "values": [
@@ -1025,6 +1207,26 @@
           "description": "The result as entered, in short form, for example Type 4w5 or ENFP (E 62%)."
         },
         {
+          "name": "typeCode",
+          "type": "string",
+          "required": false,
+          "description": "The type as imported, for type frameworks: an Enneagram number, a four-letter code, DISC letters, or an attachment style label."
+        },
+        {
+          "name": "wings",
+          "type": "string",
+          "many": true,
+          "required": false,
+          "description": "Enneagram wing(s) as imported. More than one when the person isn't sure (8w7 or 8w9)."
+        },
+        {
+          "name": "themes",
+          "type": "string",
+          "many": true,
+          "required": false,
+          "description": "Strength or theme names as imported (VIA, CliftonStrengths), top five at most. Names only."
+        },
+        {
           "name": "isSimulated",
           "type": "boolean",
           "description": "Always true in the prototype."
@@ -1039,6 +1241,83 @@
             "discarded"
           ],
           "initial": "received"
+        }
+      ],
+      "instances": [
+        {
+          "id": "tim-enneagram",
+          "name": "Tim: Type 5w4",
+          "description": "Fixture: results as Tim reported them. Not checked with any provider.",
+          "values": {
+            "profile": "tim",
+            "framework": "enneagram",
+            "providerName": "Self-reported Enneagram result",
+            "format": "sample",
+            "summary": "Type 5w4",
+            "isSimulated": true,
+            "status": "accepted",
+            "typeCode": "5",
+            "wings": [
+              "4"
+            ]
+          }
+        },
+        {
+          "id": "tim-cliftonstrengths",
+          "name": "Tim: Top themes: Relator, Learner, Achiever, Belief",
+          "description": "Fixture: results as Tim reported them. Only theme names are stored.",
+          "values": {
+            "profile": "tim",
+            "framework": "cliftonstrengths",
+            "providerName": "Self-reported CliftonStrengths result",
+            "format": "sample",
+            "summary": "Top themes: Relator, Learner, Achiever, Belief",
+            "isSimulated": true,
+            "status": "accepted",
+            "themes": [
+              "Relator",
+              "Learner",
+              "Achiever",
+              "Belief"
+            ]
+          }
+        },
+        {
+          "id": "mercy-enneagram",
+          "name": "Mercy: Type 8w7 or 8w9",
+          "description": "Fixture: results as reported for Mercy. The wing isn't settled, so both candidates are kept.",
+          "values": {
+            "profile": "mercy",
+            "framework": "enneagram",
+            "providerName": "Self-reported Enneagram result",
+            "format": "sample",
+            "summary": "Type 8w7 or 8w9",
+            "isSimulated": true,
+            "status": "accepted",
+            "typeCode": "8",
+            "wings": [
+              "7",
+              "9"
+            ]
+          }
+        },
+        {
+          "id": "eden-enneagram",
+          "name": "Eden: Type 5w4",
+          "description": "Fixture: result as reported for Eden. Not checked with any provider.",
+          "values": {
+            "profile": "eden",
+            "framework": "enneagram",
+            "providerName": "Self-reported Enneagram result",
+            "format": "sample",
+            "summary": "Type 5w4",
+            "isSimulated": true,
+            "status": "accepted",
+            "typeCode": "5",
+            "wings": [
+              "4"
+            ]
+          }
         }
       ]
     }
@@ -1151,6 +1430,24 @@
       "to": "assessment",
       "cardinality": "one-to-many",
       "attribute": "assessment.result"
+    },
+    {
+      "id": "profile-has-result",
+      "name": "has result",
+      "description": "Results the person brought in from other tests.",
+      "from": "profile",
+      "to": "external-result",
+      "cardinality": "one-to-many",
+      "attribute": "external-result.profile"
+    },
+    {
+      "id": "profile-has-session",
+      "name": "has session",
+      "description": "Guided question sessions the person started.",
+      "from": "profile",
+      "to": "guided-session",
+      "cardinality": "one-to-many",
+      "attribute": "guided-session.profile"
     }
   ]
 }

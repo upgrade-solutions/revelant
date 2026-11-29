@@ -24,6 +24,10 @@ export function runImport(profileId: string, file: ImportFile, format: ImportFor
       // Every import in the prototype is simulated, whatever the file says.
       isSimulated: true,
       ...(file.provider ? { providerName: file.provider } : {}),
+      // Keep what was imported on the record, not just the summary.
+      ...(file.type?.code ? { typeCode: file.type.code } : {}),
+      ...(file.type?.wing ? { wings: [file.type.wing].flat().filter((w): w is string => !!w) } : {}),
+      ...(file.themes?.length ? { themes: file.themes } : {}),
       ...(file.takenAt && !Number.isNaN(Date.parse(file.takenAt)) ? { takenAt: new Date(file.takenAt).toISOString() } : {}),
     },
   })

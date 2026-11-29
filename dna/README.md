@@ -4,7 +4,7 @@ The domain model for the prototype, in DNA's operational grammar:
 
 | File | Kind | Contains |
 |---|---|---|
-| `revelant.structure.json` | `structure/v1`, domain `revelant` | 18 entities and 12 relationships |
+| `revelant.structure.json` | `structure/v1`, domain `revelant` | 18 entities, 14 relationships, and the sample people as instances |
 | `revelant.behaviour.json` | `behaviour/v1`, `revelant-behaviour` | 3 roles (self, guide, rater), 50 Actions, 33 Operations, 7 workflows, 23 policies, default `allow` |
 
 **Entities:**
@@ -25,7 +25,16 @@ The domain model for the prototype, in DNA's operational grammar:
 
 ## Status
 - **Checked:** on November 29, 2026, both documents passed DNA MCP `apply` with `dryRun: true` (would create `revelant` v1 and `revelant-behaviour` v1, no issues). This was re-run after guided questions and imports were added, and again after the Core, Circle and Context aspects and `fundamentalQuestion` were added and the unused components (`relationship-story`, `situational-signature`, `roles-and-strategies`, `life-context-story`) were removed (no issues).
+- **Instances (inconclusive):** after the sample people moved into instances, the dry run reached DNA's success path (no refusal) and listed 19 seeds, one per instance, but the client rejected DNA's response: each seed came back as an object where DNA's published output schema expects a string. So the full summary couldn't be read. This looks like a DNA output bug, not a document issue; re-run once it's fixed.
 - **Not saved** to any DNA Workspace. Save only when Tim asks.
+
+## Sample people (instances)
+Tim, Mercy and Eden live in `revelant.structure.json` as **instances** (DNA's named particulars of an entity), not in app code:
+- `profile` instances: one per person (display name, sample flag, onboarding done)
+- `external-result` instances: their imports (framework, summary, `typeCode`, `wings`, `themes`, final status), linked by `profile`
+- `guided-session` and `guided-answer` instances: their sample guided answers, linked by `profile` and `session`
+
+The app replays a person's instances through the runtime (`src/domain/people.ts`), so every record is still created by `perform()`. A test checks every instance value against its entity (`src/dna/instances.test.ts`). To add or change a person, edit the instances here.
 
 ## How the prototype uses them
 The app imports these JSON files and runs them with a small in-browser runtime (`src/dna/runtime.ts`; spec in `docs/PLAN.md` §3). Nothing calls a DNA server at runtime. Types are generated from these files (`npm run dna:types`).

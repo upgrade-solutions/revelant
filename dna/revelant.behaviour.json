@@ -1444,6 +1444,23 @@
           "type": "string"
         },
         {
+          "name": "typeCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "wings",
+          "type": "string",
+          "many": true,
+          "required": false
+        },
+        {
+          "name": "themes",
+          "type": "string",
+          "many": true,
+          "required": false
+        },
+        {
           "name": "isSimulated",
           "type": "boolean"
         }
