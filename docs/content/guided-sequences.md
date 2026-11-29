@@ -10,7 +10,8 @@ Short sequences of questions, asked **inline**, one at a time, inside the app. E
 ## How they appear in the app
 1. **In each product tab:** a "Build your profile" card opens that dimension's sequence as a short thread. The question appears as a card, the answer as chips, a slider or a text box, then the next question slides in. Progress shows as "3 of 5". Every question has **Skip**, and the whole sequence has **Stop for now**.
 2. **On Today:** a "One question" card shows the next unanswered question from any sequence. Answering it starts or continues that sequence's session in place.
-3. **When a sequence is finished:** the guide derives facts with the templates below and shows them as "Here's what we heard". Each fact has **This fits** (`confirm-fact`) and **Not quite** (`remove-fact`).
+3. **When a sequence is finished:** the guide derives facts with the templates below and shows them as "Here's what we heard", grouped under the fundamental question each one helps answer. Each fact has **This fits** (`confirm-fact`) and **Not quite** (`remove-fact`).
+4. **Where the answers lead:** each question shows "Helps answer: {fundamental question}" while it's asked. The Core and Circle tabs show a **Your questions** card: each fundamental question with everything that helps answer it, from every source (`docs/content/aspects.md`).
 
 **DNA flow:**
 1. `start-guided-session` (sequence, dimension)
@@ -31,37 +32,49 @@ Facts use `source: guided`, `framework: "Revelant guided reflection"`, and no `t
 ---
 
 ## Sequence `within-what-matters` (Within · Core)
-| id | Question | Type | Options (id: label) |
-|---|---|---|---|
-| wm-values | Which of these matter most to you right now? | multi:3 | self-direction: Choosing my own path · stimulation: New experiences and challenge · enjoyment: Enjoying life · achievement: Being good at what I do · influence: Having influence and resources · security: Safety and stability · harmony: Getting along and meeting expectations · tradition: Honoring my traditions or faith · care: Caring for the people close to me · fairness: Fairness and caring for the wider world |
-| wm-autonomy | Lately, how free do you feel to make your own choices? | scale | 1 Not at all … 5 Completely |
-| wm-competence | Lately, how capable do you feel at the things you do? | scale | 1 Not at all … 5 Completely |
-| wm-relatedness | Lately, how connected do you feel to people who matter to you? | scale | 1 Not at all … 5 Completely |
-| wm-energy | After a long day, what gives you energy back? | single | alone: Time on my own · people: Time with people · hands: Making or fixing something · learning: Learning something · moving: Moving my body · resting: Just resting |
-| wm-chapter | If this season of your life were a book chapter, what would you call it? | text | |
+Every question leads to one of Core's fundamental questions (`docs/content/aspects.md`).
 
-| Fact template | Needs | Placement (dimension / layer / component) |
-|---|---|---|
-| "What matters most to you right now: {values as a list}." | wm-values | within / adaptation / motivations-values-cognition |
-| If any need is rated 2 or lower: "Lately, feeling {free to choose / capable / connected} is the need that feels least met." Otherwise: "Your needs for choice, capability and connection feel fairly well met lately." | wm-autonomy, wm-competence, wm-relatedness | within / state / state |
-| "After a long day, {answer, lowercased} gives you energy back." | wm-energy | within / adaptation / motivations-values-cognition |
-| "You'd call this chapter of your life "{text}"." | wm-chapter | within / narrative / identity |
+| id | Question | Type | Helps answer | Options (id: label) |
+|---|---|---|---|---|
+| wm-values | Which of these matter most to you right now? | multi:3 | What matters to me? | self-direction: Choosing my own path · stimulation: New experiences and challenge · enjoyment: Enjoying life · achievement: Being good at what I do · influence: Having influence and resources · security: Safety and stability · harmony: Getting along and meeting expectations · tradition: Honoring my traditions or faith · care: Caring for the people close to me · fairness: Fairness and caring for the wider world |
+| wm-autonomy | Lately, how free do you feel to make your own choices? | scale | What drives me? | 1 Not at all … 5 Completely |
+| wm-competence | Lately, how capable do you feel at the things you do? | scale | What drives me? | 1 Not at all … 5 Completely |
+| wm-relatedness | Lately, how connected do you feel to people who matter to you? | scale | What drives me? | 1 Not at all … 5 Completely |
+| wm-energy | After a long day, what gives you energy back? | single | What am I generally like? | alone: Time on my own · people: Time with people · hands: Making or fixing something · learning: Learning something · moving: Moving my body · resting: Just resting |
+| wm-decide | When you have an important decision to make, what do you lean on most? | single | How do I perceive and interpret the world? | evidence: The facts and evidence · gut: My gut feeling · people: How it affects the people involved · principles: What fits my principles · experience: What has worked before |
+| wm-chapter | If this season of your life were a book chapter, what would you call it? | text | Who do I believe I am? | |
+
+| Fact template | Needs | Placement (dimension / layer / aspect) | Fundamental question |
+|---|---|---|---|
+| "What matters most to you right now: {values as a list}." | wm-values | within / adaptation / values | what-matters-to-me |
+| If any need is rated 2 or lower: "Lately, feeling {free to choose / capable / connected} is the need that feels least met." Otherwise: "Your needs for choice, capability and connection feel fairly well met lately." | wm-autonomy, wm-competence, wm-relatedness | within / adaptation / motivations | what-drives-me |
+| "After a long day, {answer, lowercased} gives you energy back." | wm-energy | within / trait / dispositions | what-am-i-like |
+| "For important decisions, you lean most on {answer, lowercased}." | wm-decide | within / adaptation / cognition | how-do-i-see-the-world |
+| "You'd call this chapter of your life "{text}"." | wm-chapter | within / narrative / identity | who-am-i |
 
 ## Sequence `between-how-i-connect` (Between · Circle)
-| id | Question | Type | Options |
-|---|---|---|---|
-| bc-closeness | When someone starts getting close to you, you usually… | single | lean-in: Lean in · need-space: Like it, but need some space too · hold-back: Hold back until I'm sure · depends: It depends a lot on the person |
-| bc-conflict | In a disagreement, your first move is usually to… | single | talk-now: Talk it through right away · pause: Take time before talking · smooth: Smooth it over · stand: Stand my ground · quiet: Go quiet |
-| bc-repair | After a conflict, how easy is it for you to repair things? | scale | 1 Very hard … 5 Very easy |
-| bc-cared-for | You feel most cared for when someone… | multi:2 | time: Makes time for me · words: Tells me what they appreciate · help: Helps with something practical · listens: Listens without trying to fix it · remembers: Remembers the small things |
-| bc-story | Finish the sentence: "With people, I'm the one who…" | text | |
+Every question leads to one of Circle's fundamental questions (`docs/content/aspects.md`).
 
-| Fact template | Needs | Placement |
-|---|---|---|
-| "When someone gets close, you tend to {answer, lowercased}." | bc-closeness | between / adaptation / interpersonal-orientation |
-| "In a disagreement, your first move is to {answer, lowercased}." Rated 2 or lower on bc-repair, add: "Repair afterward can feel hard, which makes it a well-worn place to grow." Rated 4 or higher, add: "Repair comes fairly easily to you." | bc-conflict, bc-repair | between / adaptation / interpersonal-orientation |
-| "You feel most cared for when someone {answers joined with "or"}." | bc-cared-for | between / adaptation / interpersonal-orientation |
-| "With people, you're the one who {text}." | bc-story | between / narrative / relationship-story |
+| id | Question | Type | Helps answer | Options |
+|---|---|---|---|---|
+| bc-closeness | When someone starts getting close to you, you usually… | single | How do I respond to closeness, dependence, and vulnerability? | lean-in: Lean in · need-space: Like it, but need some space too · hold-back: Hold back until I'm sure · depends: It depends a lot on the person |
+| bc-conflict | In a disagreement, your first move is usually to… | single | How do I navigate disagreement and conflict? | talk-now: Talk it through right away · pause: Take time before talking · smooth: Smooth it over · stand: Stand my ground · quiet: Go quiet |
+| bc-repair | After a conflict, how easy is it for you to repair things? | scale | How do I navigate disagreement and conflict? | 1 Very hard … 5 Very easy |
+| bc-cared-for | You feel most cared for when someone… | multi:2 | How do I form and maintain relationships? | time: Makes time for me · words: Tells me what they appreciate · help: Helps with something practical · listens: Listens without trying to fix it · remembers: Remembers the small things |
+| bc-influence | When you want to bring someone around to your view, you usually… | single | How do I communicate and influence others? | reasons: Lay out my reasons · story: Tell a story or an example · feelings: Say how I feel about it · questions: Ask questions until we get there · example: Show them by doing it · space: Give them space to decide |
+| bc-group | In a group, you often find yourself… | multi:2 | How do I tend to behave in groups? | leading: Taking the lead · connecting: Connecting people · doing: Getting things done · questioning: Questioning the plan · peace: Keeping the peace · watching: Watching before joining in |
+| bc-story | Finish the sentence: "With people, I'm the one who…" | text | How do I form and maintain relationships? | |
+
+| Fact template | Needs | Placement (dimension / layer / aspect) | Fundamental question |
+|---|---|---|---|
+| "When someone gets close, you tend to {answer, lowercased}." ("It depends" reads "find it depends a lot on the person".) | bc-closeness | between / adaptation / interpersonal-orientation | how-do-i-handle-closeness |
+| "In a disagreement, your first move is to {answer, lowercased}." Rated 2 or lower on bc-repair, add: "Repair afterward can feel hard, which makes it a well-worn place to grow." Rated 4 or higher, add: "Repair comes fairly easily to you." | bc-conflict, bc-repair | between / adaptation / interpersonal-orientation | how-do-i-handle-conflict |
+| "You feel most cared for when someone {answers joined with "or"}." | bc-cared-for | between / adaptation / interpersonal-orientation | how-do-i-relate |
+| "When you want to bring someone around, you tend to {answer, lowercased}." | bc-influence | between / adaptation / behavioral-expression | how-do-i-communicate |
+| "In a group, you often find yourself {answers as a list}." | bc-group | between / adaptation / behavioral-expression | how-do-i-act-in-groups |
+| "With people, you're the one who {text}." | bc-story | between / narrative / relationship-story | how-do-i-relate |
+
+First-person option labels become second person in facts ("my" → "your", "me" → "you", "I'm" → "you're").
 
 **Hand-off:** after bc-conflict, offer "Turn this into a repair plan" (pre-fills `draft-repair-plan`).
 
@@ -95,9 +108,9 @@ Facts use `source: guided`, `framework: "Revelant guided reflection"`, and no `t
 
 | Fact template | Needs | Placement |
 |---|---|---|
-| "You'd most like to grow in {Within: understanding yourself / Between: how you relate to people / Around: how you handle your circumstances}, especially {reading what comes at you / how you respond}." | tp-where, tp-direction | through / adaptation / motivations-values-cognition |
+| "You'd most like to grow in {Within: understanding yourself / Between: how you relate to people / Around: how you handle your circumstances}, especially {reading what comes at you / how you respond}." | tp-where, tp-direction | through / adaptation / motivations |
 | "When things got hard before, {text} helped you through." | tp-switchback | through / narrative / identity |
-| "A {slow and steady / short-burst / flexible} pace suits your growth." | tp-pace | through / adaptation / motivations-values-cognition |
+| "A {slow and steady / short-burst / flexible} pace suits your growth." | tp-pace | through / adaptation / motivations |
 
 **Hand-off:** after tp-direction, offer "Draft a summit" with dimension and direction pre-filled, and well-worn suggestions from `model-notes.md` §Through.
 
@@ -107,5 +120,5 @@ Facts use `source: guided`, `framework: "Revelant guided reflection"`, and no `t
 - Original wording only.
 - Plain language, one idea per question.
 - Options cover the range without a "right" answer.
-- Every question needs a placement on the grid and at least one fact template.
+- Every question needs a placement on the grid, at least one fact template, and (in Core and Circle) the fundamental question it helps answer.
 - No question asks about health, diagnoses, trauma or other sensitive personal history.

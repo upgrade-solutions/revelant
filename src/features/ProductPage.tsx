@@ -8,6 +8,8 @@ import { Bloom } from '../ui/Bloom'
 import { Card, EmptyState } from '../ui/Card'
 import { ItemCard } from '../ui/ItemCard'
 import { GuidedThread } from './guided/GuidedThread'
+import { YourQuestions } from './aspects/YourQuestions'
+import { productAspects } from '../content/aspects'
 
 const dimensionOf: Record<ProductId, string> = { core: 'within', circle: 'between', context: 'around', course: 'through' }
 
@@ -18,6 +20,8 @@ export function ProductPage({ id }: { id: ProductId }) {
   const items = useMemo(() => profileItems(store), [store])
   const others = items.filter((i) => i.dimension === dimensionOf[id] && i.source !== 'guided')
   const strengths = items.filter((i) => i.framework === 'via' || i.framework === 'cliftonstrengths')
+  const aspects = productAspects[id]
+  const sequence = sequenceForProduct(id)
 
   return (
     <main className="screen stack">
@@ -49,17 +53,17 @@ export function ProductPage({ id }: { id: ProductId }) {
         </Card>
       )}
 
-      <GuidedThread sequence={sequenceForProduct(id)} />
+      <GuidedThread sequence={sequence} />
 
-      {others.filter((o) => !strengths.includes(o)).length > 0 && (
+      {aspects && <YourQuestions aspects={aspects} items={items} sequence={sequence} />}
+
+      {!aspects && others.length > 0 && (
         <Card>
           <h2 className="card-title">Also on your map</h2>
           <div className="stack-sm">
-            {others
-              .filter((o) => !strengths.includes(o))
-              .map((item) => (
-                <ItemCard key={item.id} item={item} />
-              ))}
+            {others.map((item) => (
+              <ItemCard key={item.id} item={item} />
+            ))}
           </div>
         </Card>
       )}

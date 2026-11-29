@@ -183,14 +183,36 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
-          ]
+          ],
+          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. State is the 'now' layer in every dimension."
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "required": false,
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups."
         },
         {
           "name": "framework",
@@ -269,14 +291,36 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
-          ]
+          ],
+          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. State is the 'now' layer in every dimension."
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "required": false,
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups."
         },
         {
           "name": "direction",
@@ -762,7 +806,7 @@
     {
       "id": "guided-answer",
       "name": "Guided answer",
-      "description": "The answer to one guided question: a choice, several choices, a 1\u20135 rating or a few words.",
+      "description": "The answer to one guided question: a choice, several choices, a 1–5 rating or a few words.",
       "attributes": [
         {
           "name": "session",
@@ -839,14 +883,36 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
-          ]
+          ],
+          "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. State is the 'now' layer in every dimension."
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "required": false,
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "description": "Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups."
         },
         {
           "name": "source",

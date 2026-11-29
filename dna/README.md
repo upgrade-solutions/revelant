@@ -24,7 +24,7 @@ The domain model for the prototype, in DNA's operational grammar:
 - summit
 
 ## Status
-- **Checked:** on November 29, 2026, both documents passed DNA MCP `apply` with `dryRun: true` (would create `revelant` v1 and `revelant-behaviour` v1, no issues). This was re-run after guided questions and imports were added.
+- **Checked:** on November 29, 2026, both documents passed DNA MCP `apply` with `dryRun: true` (would create `revelant` v1 and `revelant-behaviour` v1, no issues). This was re-run after guided questions and imports were added, and again after the Core and Circle aspects and `fundamentalQuestion` were added (no issues).
 - **Not saved** to any DNA Workspace. Save only when Tim asks.
 
 ## How the prototype uses them
@@ -40,6 +40,7 @@ The app imports these JSON files and runs them with a small in-browser runtime (
   Actions list `actors`, so the runtime refuses, for example, `self` mapping an import or recording a rating.
 - **Two kinds of profile content:** numeric `score`s (questionnaire, invited rater, imports from Tier A and B frameworks) and non-numeric `profile-fact`s (guided answers, types, styles, themes). Both carry dimension, layer, component and source, so the "Your profile" grid can show them side by side without merging.
 - **Imported item answers reuse the questionnaire flow:** `attach-answers` creates an assessment with `origin: imported`. The guide performs `answer-item` and `complete-assessment`, and the normal scoring follows, so imported answers are scored exactly like answers given here.
+- **Aspects and fundamental questions** (`docs/content/aspects.md`): `component` holds the aspect (Core: dispositions, motivations, values, cognition, identity; Circle: interpersonal-orientation, behavioral-expression). `fundamentalQuestion` (optional, on score, insight and profile-fact, and on the Actions that create them) names which question a record helps answer. The old `motivations-values-cognition` component was split into three; the app migrates stored records on load (`src/store/migrate.ts`).
 - **Business rules are policies**, not TypeScript:
   - scale ranges (1–5, 0–100)
   - the onboarding gate

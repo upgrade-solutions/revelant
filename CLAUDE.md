@@ -1,6 +1,6 @@
 # CLAUDE.md: Revelant prototype
 
-Read this first. Then read `docs/PLAN.md` (what to build, phase by phase) and `docs/model-notes.md` (what Revelant is). Content lives in `docs/content/`. The visual target is the concept PDF in `docs/design/`; `docs/design/README.md` maps its screens to the build, and the Bloom SVGs are in `docs/design/logo/` (use them; don't redraw the logo).
+Read this first. Then read `docs/PLAN.md` (what to build, phase by phase) and `docs/model-notes.md` (what Revelant is). Content lives in `docs/content/`; `docs/content/aspects.md` defines the aspects and fundamental questions that every answer, import and score leads to. The visual target is the concept PDF in `docs/design/`; `docs/design/README.md` maps its screens to the build, and the Bloom SVGs are in `docs/design/logo/` (use them; don't redraw the logo).
 
 ## What this is
 A frontend-only prototype of **Revelant: Personal Intelligence**. People open it in a browser, explore their personality across four dimensions (Within, Between, Around, Through), and can wipe everything at any moment. There is no backend, no accounts and no network calls. Data lives in `localStorage` on the person's device.

@@ -2,6 +2,7 @@
 // measures. Facts derived from them are self-description with no evidence tier.
 import type { ProductId } from './copy'
 import type { ProfileFactValues } from '../dna/generated'
+import type { FundamentalQuestionId } from './aspects'
 
 export type Dimension = 'within' | 'between' | 'around' | 'through'
 
@@ -18,6 +19,8 @@ export type Question = {
   text: string
   type: AnswerType
   options?: Option[]
+  /** The fundamental question this helps answer (docs/content/aspects.md). */
+  leadsTo?: FundamentalQuestionId
 }
 
 /** One answer as stored on a guided-answer record. */
@@ -34,6 +37,7 @@ export type FactDraft = {
   layer: NonNullable<ProfileFactValues['layer']>
   component: NonNullable<ProfileFactValues['component']>
   confidence: NonNullable<ProfileFactValues['confidence']>
+  fundamentalQuestion?: FundamentalQuestionId
 }
 
 export type Sequence = {
@@ -98,6 +102,7 @@ const withinQuestions: Question[] = [
     id: 'wm-values',
     text: 'Which of these matter most to you right now?',
     type: { kind: 'multi', max: 3 },
+    leadsTo: 'what-matters-to-me',
     options: opts([
       ['self-direction', 'Choosing my own path'],
       ['stimulation', 'New experiences and challenge'],
@@ -111,13 +116,14 @@ const withinQuestions: Question[] = [
       ['fairness', 'Fairness and caring for the wider world'],
     ]),
   },
-  { id: 'wm-autonomy', text: 'Lately, how free do you feel to make your own choices?', type: scale('Not at all', 'Completely') },
-  { id: 'wm-competence', text: 'Lately, how capable do you feel at the things you do?', type: scale('Not at all', 'Completely') },
-  { id: 'wm-relatedness', text: 'Lately, how connected do you feel to people who matter to you?', type: scale('Not at all', 'Completely') },
+  { id: 'wm-autonomy', text: 'Lately, how free do you feel to make your own choices?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
+  { id: 'wm-competence', text: 'Lately, how capable do you feel at the things you do?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
+  { id: 'wm-relatedness', text: 'Lately, how connected do you feel to people who matter to you?', type: scale('Not at all', 'Completely') , leadsTo: 'what-drives-me' },
   {
     id: 'wm-energy',
     text: 'After a long day, what gives you energy back?',
     type: SINGLE,
+    leadsTo: 'what-am-i-like',
     options: opts([
       ['alone', 'Time on my own'],
       ['people', 'Time with people'],
@@ -127,7 +133,25 @@ const withinQuestions: Question[] = [
       ['resting', 'Just resting'],
     ]),
   },
-  { id: 'wm-chapter', text: 'If this season of your life were a book chapter, what would you call it?', type: TEXT },
+  {
+    id: 'wm-decide',
+    text: 'When you have an important decision to make, what do you lean on most?',
+    type: SINGLE,
+    leadsTo: 'how-do-i-see-the-world',
+    options: opts([
+      ['evidence', 'The facts and evidence'],
+      ['gut', 'My gut feeling'],
+      ['people', 'How it affects the people involved'],
+      ['principles', 'What fits my principles'],
+      ['experience', 'What has worked before'],
+    ]),
+  },
+  {
+    id: 'wm-chapter',
+    text: 'If this season of your life were a book chapter, what would you call it?',
+    type: TEXT,
+    leadsTo: 'who-am-i',
+  },
 ]
 
 const needNames: Record<string, string> = {
@@ -143,6 +167,7 @@ const betweenQuestions: Question[] = [
     id: 'bc-closeness',
     text: 'When someone starts getting close to you, you usually…',
     type: SINGLE,
+    leadsTo: 'how-do-i-handle-closeness',
     options: opts([
       ['lean-in', 'Lean in'],
       ['need-space', 'Like it, but need some space too'],
@@ -154,6 +179,7 @@ const betweenQuestions: Question[] = [
     id: 'bc-conflict',
     text: 'In a disagreement, your first move is usually to…',
     type: SINGLE,
+    leadsTo: 'how-do-i-handle-conflict',
     options: opts([
       ['talk-now', 'Talk it through right away'],
       ['pause', 'Take time before talking'],
@@ -162,11 +188,12 @@ const betweenQuestions: Question[] = [
       ['quiet', 'Go quiet'],
     ]),
   },
-  { id: 'bc-repair', text: 'After a conflict, how easy is it for you to repair things?', type: scale('Very hard', 'Very easy') },
+  { id: 'bc-repair', text: 'After a conflict, how easy is it for you to repair things?', type: scale('Very hard', 'Very easy') , leadsTo: 'how-do-i-handle-conflict' },
   {
     id: 'bc-cared-for',
     text: 'You feel most cared for when someone…',
     type: { kind: 'multi', max: 2 },
+    leadsTo: 'how-do-i-relate',
     options: opts([
       ['time', 'Makes time for me'],
       ['words', 'Tells me what they appreciate'],
@@ -175,7 +202,40 @@ const betweenQuestions: Question[] = [
       ['remembers', 'Remembers the small things'],
     ]),
   },
-  { id: 'bc-story', text: 'Finish the sentence: “With people, I’m the one who…”', type: TEXT },
+  {
+    id: 'bc-influence',
+    text: 'When you want to bring someone around to your view, you usually…',
+    type: SINGLE,
+    leadsTo: 'how-do-i-communicate',
+    options: opts([
+      ['reasons', 'Lay out my reasons'],
+      ['story', 'Tell a story or an example'],
+      ['feelings', 'Say how I feel about it'],
+      ['questions', 'Ask questions until we get there'],
+      ['example', 'Show them by doing it'],
+      ['space', 'Give them space to decide'],
+    ]),
+  },
+  {
+    id: 'bc-group',
+    text: 'In a group, you often find yourself…',
+    type: { kind: 'multi', max: 2 },
+    leadsTo: 'how-do-i-act-in-groups',
+    options: opts([
+      ['leading', 'Taking the lead'],
+      ['connecting', 'Connecting people'],
+      ['doing', 'Getting things done'],
+      ['questioning', 'Questioning the plan'],
+      ['peace', 'Keeping the peace'],
+      ['watching', 'Watching before joining in'],
+    ]),
+  },
+  {
+    id: 'bc-story',
+    text: 'Finish the sentence: “With people, I’m the one who…”',
+    type: TEXT,
+    leadsTo: 'how-do-i-relate',
+  },
 ]
 
 // Option labels are first person; facts speak to "you".
@@ -285,7 +345,7 @@ export const sequences: Sequence[] = [
     dimension: 'within',
     product: 'core',
     title: 'What matters to you',
-    intro: 'Six quick questions about your values, your needs and this chapter of your life.',
+    intro: 'Seven quick questions about what you’re like, what drives you, what matters to you, how you decide, and who you are.',
     questions: withinQuestions,
     facts(answers) {
       const r = makeReader(withinQuestions, answers)
@@ -294,7 +354,7 @@ export const sequences: Sequence[] = [
       if (values) {
         out.push({
           statement: `What matters most to you right now: ${listOf(values.map((v) => toYou(lowerFirst(v))))}.`,
-          dimension: 'within', layer: 'adaptation', component: 'motivations-values-cognition', confidence: 'medium',
+          dimension: 'within', layer: 'adaptation', component: 'values', fundamentalQuestion: 'what-matters-to-me', confidence: 'medium',
         })
       }
       const needs = (['wm-autonomy', 'wm-competence', 'wm-relatedness'] as const).map((id) => [id, r.rating(id)] as const)
@@ -305,21 +365,28 @@ export const sequences: Sequence[] = [
             lowest[1]! <= 2
               ? `Lately, feeling ${needNames[lowest[0]]} is the need that feels least met.`
               : 'Your needs for choice, capability and connection feel fairly well met lately.',
-          dimension: 'within', layer: 'state', component: 'state', confidence: 'low',
+          dimension: 'within', layer: 'adaptation', component: 'motivations', fundamentalQuestion: 'what-drives-me', confidence: 'low',
         })
       }
       const energy = r.labels('wm-energy')?.[0]
       if (energy) {
         out.push({
           statement: `After a long day, ${toYou(lowerFirst(energy))} gives you energy back.`,
-          dimension: 'within', layer: 'adaptation', component: 'motivations-values-cognition', confidence: 'medium',
+          dimension: 'within', layer: 'trait', component: 'dispositions', fundamentalQuestion: 'what-am-i-like', confidence: 'medium',
+        })
+      }
+      const decide = r.labels('wm-decide')?.[0]
+      if (decide) {
+        out.push({
+          statement: `For important decisions, you lean most on ${toYou(lowerFirst(decide))}.`,
+          dimension: 'within', layer: 'adaptation', component: 'cognition', fundamentalQuestion: 'how-do-i-see-the-world', confidence: 'medium',
         })
       }
       const chapter = r.text('wm-chapter')
       if (chapter) {
         out.push({
           statement: `You'd call this chapter of your life “${chapter}”.`,
-          dimension: 'within', layer: 'narrative', component: 'identity', confidence: 'medium',
+          dimension: 'within', layer: 'narrative', component: 'identity', fundamentalQuestion: 'who-am-i', confidence: 'medium',
         })
       }
       return out
@@ -330,7 +397,7 @@ export const sequences: Sequence[] = [
     dimension: 'between',
     product: 'circle',
     title: 'How you connect',
-    intro: 'Five questions about closeness, disagreement and feeling cared for.',
+    intro: 'Seven questions about closeness, disagreement, feeling cared for, and how you show up with people.',
     questions: betweenQuestions,
     facts(answers) {
       const r = makeReader(betweenQuestions, answers)
@@ -341,7 +408,7 @@ export const sequences: Sequence[] = [
           close === 'depends' ? 'find it depends a lot on the person' : toYou(lowerFirst(r.labels('bc-closeness')![0]!))
         out.push({
           statement: `When someone gets close, you tend to ${phrase}.`,
-          dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', confidence: 'medium',
+          dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', fundamentalQuestion: 'how-do-i-handle-closeness', confidence: 'medium',
         })
       }
       const conflict = r.labels('bc-conflict')?.[0]
@@ -350,20 +417,34 @@ export const sequences: Sequence[] = [
         let statement = `In a disagreement, your first move is to ${toYou(lowerFirst(conflict))}.`
         if (repair !== undefined && repair <= 2) statement += ' Repair afterward can feel hard, which makes it a well-worn place to grow.'
         if (repair !== undefined && repair >= 4) statement += ' Repair comes fairly easily to you.'
-        out.push({ statement, dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', confidence: 'medium' })
+        out.push({ statement, dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', fundamentalQuestion: 'how-do-i-handle-conflict', confidence: 'medium' })
       }
       const cared = r.labels('bc-cared-for')
       if (cared) {
         out.push({
           statement: `You feel most cared for when someone ${listOf(cared.map((c) => toYou(lowerFirst(c))), 'or')}.`,
-          dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', confidence: 'medium',
+          dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', fundamentalQuestion: 'how-do-i-relate', confidence: 'medium',
+        })
+      }
+      const influence = r.labels('bc-influence')?.[0]
+      if (influence) {
+        out.push({
+          statement: `When you want to bring someone around, you tend to ${toYou(lowerFirst(influence))}.`,
+          dimension: 'between', layer: 'adaptation', component: 'behavioral-expression', fundamentalQuestion: 'how-do-i-communicate', confidence: 'medium',
+        })
+      }
+      const group = r.labels('bc-group')
+      if (group) {
+        out.push({
+          statement: `In a group, you often find yourself ${listOf(group.map((g) => toYou(lowerFirst(g))))}.`,
+          dimension: 'between', layer: 'adaptation', component: 'behavioral-expression', fundamentalQuestion: 'how-do-i-act-in-groups', confidence: 'medium',
         })
       }
       const story = r.text('bc-story')
       if (story) {
         out.push({
           statement: `With people, you're the one who ${lowerFirst(story)}.`,
-          dimension: 'between', layer: 'narrative', component: 'relationship-story', confidence: 'medium',
+          dimension: 'between', layer: 'narrative', component: 'relationship-story', fundamentalQuestion: 'how-do-i-relate', confidence: 'medium',
         })
       }
       return out
@@ -427,7 +508,7 @@ export const sequences: Sequence[] = [
         const how = r.choice('tp-direction')
         out.push({
           statement: `You'd most like to grow in ${growWhere[where]}${how ? `, especially ${growHow[how]}` : ''}.`,
-          dimension: 'through', layer: 'adaptation', component: 'motivations-values-cognition', confidence: 'medium',
+          dimension: 'through', layer: 'adaptation', component: 'motivations', confidence: 'medium',
         })
       }
       const helped = r.text('tp-switchback')
@@ -441,7 +522,7 @@ export const sequences: Sequence[] = [
       if (pace) {
         out.push({
           statement: `A ${paceWords[pace]} pace suits your growth.`,
-          dimension: 'through', layer: 'adaptation', component: 'motivations-values-cognition', confidence: 'medium',
+          dimension: 'through', layer: 'adaptation', component: 'motivations', confidence: 'medium',
         })
       }
       return out

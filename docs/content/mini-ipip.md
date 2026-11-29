@@ -49,13 +49,13 @@ The UI may show the items with "I" in front ("I am the life of the party.") unde
 **No norms:** describe scores as a position on the scale ("toward the high end of this scale"), never as a percentile or a comparison with other people.
 
 ## Placement on the grid (what `add-score` records)
-| Construct | dimension | layer | component | Shown in |
-|---|---|---|---|---|
-| extraversion | between | trait | interpersonal-orientation | Core (ranges) + Circle |
-| agreeableness | between | trait | interpersonal-orientation | Core (ranges) + Circle |
-| conscientiousness | within | trait | dispositions | Core |
-| neuroticism (shown as emotional stability) | within | trait | dispositions | Core |
-| intellect-imagination | within | trait | dispositions | Core |
+| Construct | dimension | layer | component | fundamentalQuestion | Shown in |
+|---|---|---|---|---|---|
+| extraversion | between | trait | interpersonal-orientation | how-do-i-relate | Core (ranges) + Circle |
+| agreeableness | between | trait | interpersonal-orientation | how-do-i-relate | Core (ranges) + Circle |
+| conscientiousness | within | trait | dispositions | what-am-i-like | Core |
+| neuroticism (shown as emotional stability) | within | trait | dispositions | what-am-i-like | Core |
+| intellect-imagination | within | trait | dispositions | what-am-i-like | Core |
 
 This follows Meta-Model v2: Big Five spans Dispositions (Within/Trait) and Interpersonal orientation, broad tendencies (Between/Trait). In Your ranges, tint each trait by its dimension (Within in coral, Between in gold), using the plain labels in `docs/design/README.md`: Outgoing, Warm, Organized, Calm under pressure, Open to new ideas.
 

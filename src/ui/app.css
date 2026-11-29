@@ -684,3 +684,48 @@ h1 {
 .grid-cells .item-compact .item-meta .badge-tier-C {
   font-size: 10px;
 }
+
+/* Fundamental questions */
+.fq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.fq {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.fq:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.fq-question {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.fq-aspect summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fq-aspect p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fq-empty {
+  font-size: 14px;
+  color: var(--muted);
+}
+.leads-to {
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: 12px;
+}

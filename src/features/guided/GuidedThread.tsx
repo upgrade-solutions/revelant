@@ -6,6 +6,7 @@ import { profileItems } from '../../domain/profileView'
 import { useProfile } from '../../store/useProfile'
 import { useStore } from '../../store/useStore'
 import { Card } from '../../ui/Card'
+import { questionById, type FundamentalQuestionId } from '../../content/aspects'
 import { ItemCard } from '../../ui/ItemCard'
 import { useShowSafetyCard } from '../../ui/SafetyCard'
 
@@ -84,15 +85,29 @@ export function GuidedThread({ sequence }: { sequence: Sequence }) {
   }
 
   if (heard.length > 0) {
+    // Group what we heard under the fundamental question each fact helps answer.
+    const groups: { title?: string; items: typeof heard }[] = []
+    for (const item of heard) {
+      const title = item.fundamentalQuestion ? questionById[item.fundamentalQuestion as FundamentalQuestionId]?.text : undefined
+      const group = groups.find((g) => g.title === title)
+      if (group) group.items.push(item)
+      else groups.push({ title, items: [item] })
+    }
     return (
       <Card className="thread">
         <h2 className="card-title">Here’s what we heard</h2>
         <p className="muted small">
-          From your answers to “{sequence.title}”. Your own words, not a measurement. Keep what fits.
+          Your answers to “{sequence.title}”, as statements on your profile. Your own words, not a measurement. Keep
+          what fits.
         </p>
-        <div className="stack-sm">
-          {heard.map((item) => (
-            <ItemCard key={item.id} item={item} />
+        <div className="stack">
+          {groups.map((g) => (
+            <section key={g.title ?? 'other'} className="stack-sm">
+              {g.title && <h3 className="fq-question">{g.title}</h3>}
+              {g.items.map((item) => (
+                <ItemCard key={item.id} item={item} />
+              ))}
+            </section>
           ))}
         </div>
         <button type="button" className="link-quiet" onClick={begin}>
@@ -135,6 +150,9 @@ function QuestionCard({ question, onAnswer }: { question: Question; onAnswer: (a
 
   return (
     <div className="question">
+      {question.leadsTo && (
+        <p className="eyebrow leads-to">Helps answer: {questionById[question.leadsTo].text}</p>
+      )}
       <p className="question-text" id={`q-${question.id}`}>
         {question.text}
       </p>
@@ -163,7 +181,11 @@ function QuestionCard({ question, onAnswer }: { question: Question; onAnswer: (a
                   className={`chip ${on ? 'chip-on' : ''}`}
                   aria-pressed={on}
                   disabled={full}
-                  onClick={() => setPicked(on ? picked.filter((x) => x !== o.id) : [...picked, o.id])}
+                  onClick={() =>
+                    setPicked((cur) =>
+                      cur.includes(o.id) ? cur.filter((x) => x !== o.id) : cur.length < t.max ? [...cur, o.id] : cur,
+                    )
+                  }
                 >
                   {o.label}
                 </button>

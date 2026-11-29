@@ -143,7 +143,8 @@ Content: `docs/content/guided-sequences.md`.
 - [ ] **Build your profile** card in Core, Circle, Context and Course opens that dimension's sequence as an inline thread: question card → answer control (chips, multi-select with limit, 1–5 scale, short text) → next question. Skip on every question; Stop for now on the sequence. A progress count shows.
 - [ ] **Today › One question:** the next unanswered question from any sequence, answerable in place; it starts or continues that sequence's session.
 - [ ] DNA flow: `start-guided-session` → `answer-question` × n → `complete-guided-session` → `add-fact` × n (guide) → `finish-facts`. Facts follow the templates exactly, have `source: guided` and no tier.
-- [ ] **"Here's what we heard":** derived facts with **This fits / Not quite** (`confirm-fact`, `remove-fact`).
+- [ ] **"Here's what we heard":** derived facts with **This fits / Not quite** (`confirm-fact`, `remove-fact`), grouped under the fundamental question each one helps answer.
+- [ ] **Your questions** (Core and Circle): each fundamental question from `docs/content/aspects.md` with everything that helps answer it, from every source. Every guided question shows which fundamental question it helps answer.
 - [ ] Hand-offs work: bc-conflict → "Turn this into a repair plan"; tp-direction → "Draft a summit" (pre-filled).
 - [ ] Free-text answers pass through the safety check.
 - [ ] **Your profile** view: a grid of Within, Between and Around rows × State, Trait, Adaptation and Narrative columns, plus a Through strip. Each cell lists its scores and facts with source badge (You / Imported / Guided / Simulated rater), tier badge, confidence, and *reflection only* styling for Tier C and guided items. Empty cells invite the sequence or questionnaire that fills them.

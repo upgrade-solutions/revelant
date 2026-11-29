@@ -258,7 +258,7 @@ describe('perform: outputs create linked records', () => {
         statement: 'You lean toward Type 2 language.',
         dimension: 'within',
         layer: 'adaptation',
-        component: 'motivations-values-cognition',
+        component: 'motivations',
         source: 'imported',
         framework: 'enneagram',
         tier: 'C',
@@ -275,7 +275,7 @@ describe('perform: outputs create linked records', () => {
     const r = perform('add-fact', {
       actor: 'guide',
       targetId: session.id,
-      input: { statement: 'Fairness matters to you.', dimension: 'within', layer: 'adaptation', component: 'motivations-values-cognition', source: 'guided', confidence: 'medium' },
+      input: { statement: 'Fairness matters to you.', dimension: 'within', layer: 'adaptation', component: 'motivations', source: 'guided', confidence: 'medium' },
     })
     expect(r.ok).toBe(true)
     if (!r.ok) return

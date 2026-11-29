@@ -445,14 +445,34 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
           ]
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "required": false
         },
         {
           "name": "direction",
@@ -622,14 +642,34 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
           ]
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "required": false
         },
         {
           "name": "framework",
@@ -832,14 +872,34 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
           ]
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "required": false
         },
         {
           "name": "framework",
@@ -1246,14 +1306,34 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
           ]
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "required": false
         },
         {
           "name": "source",
@@ -1425,14 +1505,34 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
           ]
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "required": false
         },
         {
           "name": "framework",
@@ -1509,14 +1609,34 @@
           "values": [
             "state",
             "dispositions",
-            "motivations-values-cognition",
+            "motivations",
+            "values",
+            "cognition",
             "identity",
             "interpersonal-orientation",
+            "behavioral-expression",
             "relationship-story",
             "situational-signature",
             "roles-and-strategies",
             "life-context-story"
           ]
+        },
+        {
+          "name": "fundamentalQuestion",
+          "type": "enum",
+          "values": [
+            "what-am-i-like",
+            "what-drives-me",
+            "what-matters-to-me",
+            "how-do-i-see-the-world",
+            "who-am-i",
+            "how-do-i-relate",
+            "how-do-i-handle-closeness",
+            "how-do-i-handle-conflict",
+            "how-do-i-communicate",
+            "how-do-i-act-in-groups"
+          ],
+          "required": false
         },
         {
           "name": "source",

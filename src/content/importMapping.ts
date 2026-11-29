@@ -72,33 +72,37 @@ export function parseImportFile(input: unknown): ParseResult {
 
 // ---------- mapping ----------
 
-type Placement = Pick<MapScoreInput, 'dimension' | 'layer' | 'component'>
-const DISPOSITIONS: Placement = { dimension: 'within', layer: 'trait', component: 'dispositions' }
-const INTERPERSONAL_TRAIT: Placement = { dimension: 'between', layer: 'trait', component: 'interpersonal-orientation' }
-const INTERPERSONAL_ADAPT: Placement = { dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation' }
-const MOTIVES: Placement = { dimension: 'within', layer: 'adaptation', component: 'motivations-values-cognition' }
+type Placement = Pick<MapScoreInput, 'dimension' | 'layer' | 'component' | 'fundamentalQuestion'>
+// Placements follow docs/content/aspects.md: each lands on an aspect and the
+// fundamental question it helps answer.
+const DISPOSITIONS: Placement = { dimension: 'within', layer: 'trait', component: 'dispositions', fundamentalQuestion: 'what-am-i-like' }
+const RELATING: Placement = { dimension: 'between', layer: 'trait', component: 'interpersonal-orientation', fundamentalQuestion: 'how-do-i-relate' }
+const CLOSENESS: Placement = { dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', fundamentalQuestion: 'how-do-i-handle-closeness' }
+const MOTIVES: Placement = { dimension: 'within', layer: 'adaptation', component: 'motivations', fundamentalQuestion: 'what-drives-me' }
+const COGNITION: Placement = { dimension: 'within', layer: 'adaptation', component: 'cognition', fundamentalQuestion: 'how-do-i-see-the-world' }
+const COMMUNICATION: Placement = { dimension: 'between', layer: 'adaptation', component: 'behavioral-expression', fundamentalQuestion: 'how-do-i-communicate' }
 
 const scorePlacement: Partial<Record<Framework, Record<string, Placement>>> = {
   // As in mini-ipip.md.
   'big-five': {
-    extraversion: INTERPERSONAL_TRAIT,
-    agreeableness: INTERPERSONAL_TRAIT,
+    extraversion: RELATING,
+    agreeableness: RELATING,
     conscientiousness: DISPOSITIONS,
     neuroticism: DISPOSITIONS,
     openness: DISPOSITIONS,
     'intellect-imagination': DISPOSITIONS,
   },
   hexaco: {
-    'honesty-humility': INTERPERSONAL_TRAIT,
-    extraversion: INTERPERSONAL_TRAIT,
-    agreeableness: INTERPERSONAL_TRAIT,
+    'honesty-humility': RELATING,
+    extraversion: RELATING,
+    agreeableness: RELATING,
     emotionality: DISPOSITIONS,
     conscientiousness: DISPOSITIONS,
     openness: DISPOSITIONS,
   },
   attachment: {
-    'attachment-anxiety': INTERPERSONAL_ADAPT,
-    'attachment-avoidance': INTERPERSONAL_ADAPT,
+    'attachment-anxiety': CLOSENESS,
+    'attachment-avoidance': CLOSENESS,
   },
 }
 
@@ -161,7 +165,7 @@ export function mapImport(file: ImportFile, now: string = new Date().toISOString
         })
       }
       if (!steps.length && fw === 'attachment' && file.type?.code) {
-        steps.push(fact(`Attachment style “${file.type.code}” (imported): how you tend to handle closeness.`, INTERPERSONAL_ADAPT, 'A', 'low'))
+        steps.push(fact(`Attachment style “${file.type.code}” (imported): how you tend to handle closeness.`, CLOSENESS, 'A', 'low'))
       }
       if (!steps.length) return { ok: false, message: 'There are no scores in this file to place.' }
       return { ok: true, steps }
@@ -174,7 +178,8 @@ export function mapImport(file: ImportFile, now: string = new Date().toISOString
         fw === 'via'
           ? `Your top character strengths (imported): ${listOf(themes)}.`
           : `Your top talent themes (imported): ${listOf(themes)}. These are talent themes, not a full personality picture.`
-      return { ok: true, steps: [fact(statement, MOTIVES, 'B', 'medium')] }
+      // Strengths and talent themes are enduring patterns: Dispositions, "What am I generally like?"
+      return { ok: true, steps: [fact(statement, DISPOSITIONS, 'B', 'medium')] }
     }
     case 'enneagram': {
       const code = file.type?.code?.replace(/^type\s*/i, '').trim()
@@ -191,13 +196,13 @@ export function mapImport(file: ImportFile, now: string = new Date().toISOString
       // Leanings are described, never shown as numbers (Tier C is reflection only).
       const leans = listOf(code.split('').map((l) => mbtiWords[l]!))
       const statement = `Four-letter type ${code} (imported), read as leanings: you lean toward ${leans}. Use it as language for reflection, not a fixed type.`
-      return { ok: true, steps: [fact(statement, MOTIVES, 'C', 'low')] }
+      return { ok: true, steps: [fact(statement, COGNITION, 'C', 'low')] }
     }
     case 'disc': {
       const code = file.type?.code?.trim()
       if (!code) return { ok: false, message: 'We couldn’t find a DISC style in this file.' }
       const statement = `DISC style ${code} (imported): a workplace style, shaped by the setting you took it in. Use it as language for reflection.`
-      return { ok: true, steps: [fact(statement, INTERPERSONAL_ADAPT, 'C', 'low')] }
+      return { ok: true, steps: [fact(statement, COMMUNICATION, 'C', 'low')] }
     }
     case 'other':
       return { ok: false, message: 'Placing answers from other tests on the map is coming soon.' }

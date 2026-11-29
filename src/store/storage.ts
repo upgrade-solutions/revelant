@@ -1,5 +1,6 @@
 // The only way into localStorage (CLAUDE.md, Rule 2). One key: "revelant:v1".
 import { DNA_VERSIONS, behaviour, entityIds } from '../dna/load'
+import { migrateStore } from './migrate'
 import type { Store } from './types'
 
 export const STORAGE_KEY = 'revelant:v1'
@@ -141,7 +142,7 @@ function parseStore(text: string): Parsed {
       return { ok: false, message: 'The history in this file is damaged, so nothing was changed.' }
     }
   }
-  return { ok: true, store: data as unknown as Store }
+  return { ok: true, store: migrateStore(data as unknown as Store) }
 }
 
 /** Test-only: forget the in-memory copy so the next load() reads localStorage. */

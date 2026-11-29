@@ -26,6 +26,8 @@ export type ProfileItem = {
   frameworkLabel?: string
   /** Facts the person can confirm or remove. */
   status?: string
+  /** The fundamental question this helps answer (docs/content/aspects.md). */
+  fundamentalQuestion?: string
 }
 
 const layerOfComponent: Record<string, string> = {
@@ -33,7 +35,10 @@ const layerOfComponent: Record<string, string> = {
   dispositions: 'trait',
   'interpersonal-orientation': 'trait',
   'situational-signature': 'trait',
-  'motivations-values-cognition': 'adaptation',
+  motivations: 'adaptation',
+  values: 'adaptation',
+  cognition: 'adaptation',
+  'behavioral-expression': 'adaptation',
   'roles-and-strategies': 'adaptation',
   identity: 'narrative',
   'relationship-story': 'narrative',
@@ -74,6 +79,7 @@ export function profileItems(store: Store): ProfileItem[] {
       framework: v.framework,
       frameworkLabel: frameworkNames[v.framework as Framework] ?? v.framework,
       status: v.status,
+      fundamentalQuestion: v.fundamentalQuestion,
     })
   }
 
@@ -101,6 +107,7 @@ export function profileItems(store: Store): ProfileItem[] {
       simulated: simulated || source === 'rater',
       framework: v.framework,
       frameworkLabel: frameworkNames[v.framework as Framework] ?? v.framework,
+      fundamentalQuestion: v.fundamentalQuestion,
     })
   }
   return items
