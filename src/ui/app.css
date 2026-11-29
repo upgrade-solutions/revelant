@@ -227,17 +227,6 @@ h1 {
   font-size: 17px;
   font-weight: 600;
 }
-.empty {
-  text-align: center;
-  padding: 12px 0;
-}
-.empty-title {
-  font-weight: 600;
-}
-.empty-body {
-  color: var(--muted);
-  font-size: 14px;
-}
 
 /* Forms */
 .field {
@@ -353,37 +342,9 @@ h1 {
   font-size: 14px;
 }
 
-/* Your profile grid */
-.grid {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
-}
-.grid-row {
-  display: grid;
-  grid-template-columns: 64px repeat(4, 1fr);
-  gap: 6px;
-}
-.grid-head span {
-  color: var(--muted);
-  font-weight: 600;
-  text-align: center;
-}
 .grid-rowhead {
   font-weight: 600;
   align-self: center;
-}
-.grid-cell {
-  min-height: 64px;
-  padding: 8px 6px;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--muted);
-  display: grid;
-  place-items: center;
-  text-align: center;
 }
 .through-strip {
   padding: 14px;
@@ -661,14 +622,15 @@ h1 {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
-.grid-cells .grid-cell {
+.grid-cell {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 6px;
   min-height: 72px;
-  text-align: left;
-  place-items: initial;
+  padding: 8px 6px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
 }
 .grid-cell-label {
   font-size: 11px;
@@ -686,11 +648,6 @@ h1 {
 }
 
 /* Fundamental questions */
-.fq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
 .fq {
   display: flex;
   flex-direction: column;
@@ -706,19 +663,6 @@ h1 {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
-}
-.fq-aspect summary {
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.fq-aspect p {
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--muted);
 }
 .fq-empty {
   font-size: 14px;

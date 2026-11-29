@@ -64,7 +64,7 @@ function bestLine(items: ProfileItem[]): PortraitLine | undefined {
 const firstSentence = (s: string) => (s.match(/^.*?[.!?](\s|$)/)?.[0] ?? s).trim()
 
 /** A short, quote-like line for one fact. */
-export function lineFor(item: ProfileItem): PortraitLine {
+function lineFor(item: ProfileItem): PortraitLine {
   const text = item.text
   switch (item.framework) {
     case 'enneagram': {

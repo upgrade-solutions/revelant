@@ -89,6 +89,6 @@ Every guided question names its aspect (`aspect`) and, in Core, Circle and Conte
 
 ## Open questions
 1. **Course** doesn't have aspects or fundamental questions yet (see above).
-2. **Unused components.** `relationship-story`, `situational-signature`, `roles-and-strategies` and `life-context-story` are still in the DNA enum (ids are stable) but no guided question lands on them now: the bc-story answer moved to Interpersonal orientation, and Around's answers moved to State and Context. Stored records are re-placed on load (`src/store/migrate.ts`). Decide whether to remove them from the DNA.
+2. **Removed components.** `relationship-story`, `situational-signature`, `roles-and-strategies` and `life-context-story` were removed from the DNA on November 29, 2026: no question or import lands on them now. Records stored under them are re-placed on load (`src/store/migrate.ts`).
 3. **State across dimensions.** State is now Context's aspect. Check-ins (Phase 4) record mood, energy and stress; decide whether they land on Around · State or stay a separate Within · State.
 4. **Strengths placement.** VIA and CliftonStrengths are placed under Dispositions ("What am I generally like?"). They could also speak to Values (VIA) or Motivations. Revisit with an expert.

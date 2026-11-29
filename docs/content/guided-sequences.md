@@ -72,7 +72,7 @@ Every question leads to one of Circle's fundamental questions (`docs/content/asp
 | "You feel most cared for when someone {answers joined with "or"}." | bc-cared-for | between / adaptation / interpersonal-orientation | how-do-i-relate |
 | "When you want to bring someone around, you tend to {answer, lowercased}." | bc-influence | between / adaptation / behavioral-expression | how-do-i-communicate |
 | "In a group, you often find yourself {answers as a list}." | bc-group | between / adaptation / behavioral-expression | how-do-i-act-in-groups |
-| "With people, you're the one who {text}." | bc-story | between / narrative / relationship-story | how-do-i-relate |
+| "With people, you're the one who {text}." | bc-story | between / narrative / interpersonal-orientation | how-do-i-relate |
 
 First-person option labels become second person in facts ("my" → "your", "me" → "you", "I'm" → "you're").
 

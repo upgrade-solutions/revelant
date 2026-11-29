@@ -298,10 +298,6 @@ export function query<E extends EntityId>(
     .map(([r]) => r)
 }
 
-export function getRecord(id: string, store: Store = load()): DnaRecord | undefined {
-  return findRecord(store, id)
-}
-
 /**
  * Actions the UI may offer on a record: the actor may perform them, the
  * record's state allows them, and no policy that reads only the target denies

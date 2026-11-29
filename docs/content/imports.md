@@ -76,7 +76,7 @@ Round to whole numbers.
 
 **Unknown tests (`other` with `qa`):**
 - The review screen lists each question and answer pair with "Where does this belong?" chips: Within · Between · Around · Skip.
-- For each placed pair, the guide performs `map-fact` with statement "{question} — {answer}", tier C, confidence `low`, layer `adaptation`, and the component that best fits the dimension (within → motivations, between → interpersonal-orientation, around → roles-and-strategies).
+- For each placed pair, the guide performs `map-fact` with statement "{question} — {answer}", tier C, confidence `low`, layer `adaptation`, and the component that best fits the dimension (within → motivations, between → interpersonal-orientation, around → context).
 - This lets testers feel the "place it on the map" step for anything they bring.
 
 ## Enneagram motive lines (Tier C, reflection only)

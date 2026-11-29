@@ -61,7 +61,7 @@ export interface ScoreValues {
   dimension?: 'within' | 'between' | 'around' | 'through'
   layer?: 'state' | 'trait' | 'adaptation' | 'narrative'
   /** The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances). */
-  component?: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component?: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   /** Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups. Context: what-is-happening-now, what-am-i-responding-to, how-does-my-environment-shape-me, when-do-my-tendencies-shift. */
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   /** For example Big Five (Mini-IPIP). */
@@ -82,7 +82,7 @@ export interface InsightValues {
   text?: string
   dimension?: 'within' | 'between' | 'around' | 'through'
   /** The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances). */
-  component?: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component?: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   /** Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups. Context: what-is-happening-now, what-am-i-responding-to, how-does-my-environment-shape-me, when-do-my-tendencies-shift. */
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   direction?: 'inward' | 'outward' | 'interpretation'
@@ -237,7 +237,7 @@ export interface ProfileFactValues {
   dimension?: 'within' | 'between' | 'around' | 'through'
   layer?: 'state' | 'trait' | 'adaptation' | 'narrative'
   /** The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances). */
-  component?: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component?: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   /** Which fundamental question this helps answer (docs/content/aspects.md). Core: what-am-i-like, what-drives-me, what-matters-to-me, how-do-i-see-the-world, who-am-i. Circle: how-do-i-relate, how-do-i-handle-closeness, how-do-i-handle-conflict, how-do-i-communicate, how-do-i-act-in-groups. Context: what-is-happening-now, what-am-i-responding-to, how-does-my-environment-shape-me, when-do-my-tendencies-shift. */
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   source?: 'guided' | 'imported'
@@ -374,7 +374,7 @@ export interface DraftRepairPlanInput {
 export interface AddInsightInput {
   text: string
   dimension: 'within' | 'between' | 'around' | 'through'
-  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   direction: 'inward' | 'outward' | 'interpretation'
   confidence: 'low' | 'medium' | 'high'
@@ -406,7 +406,7 @@ export interface AddScoreInput {
   source: 'self' | 'invited-other' | 'check-ins' | 'imported'
   dimension: 'within' | 'between' | 'around' | 'through'
   layer: 'state' | 'trait' | 'adaptation' | 'narrative'
-  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   framework: string
   tier: 'A' | 'B' | 'C'
@@ -449,7 +449,7 @@ export interface RecordRatingInput {
   source: 'self' | 'invited-other' | 'check-ins' | 'imported'
   dimension: 'within' | 'between' | 'around' | 'through'
   layer: 'state' | 'trait' | 'adaptation' | 'narrative'
-  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   framework: string
   tier: 'A' | 'B' | 'C'
@@ -542,7 +542,7 @@ export interface AddFactInput {
   statement: string
   dimension: 'within' | 'between' | 'around' | 'through'
   layer: 'state' | 'trait' | 'adaptation' | 'narrative'
-  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   source: 'guided' | 'imported'
   framework?: string
@@ -571,7 +571,7 @@ export interface MapScoreInput {
   source: 'self' | 'invited-other' | 'check-ins' | 'imported'
   dimension: 'within' | 'between' | 'around' | 'through'
   layer: 'state' | 'trait' | 'adaptation' | 'narrative'
-  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   framework: string
   tier: 'A' | 'B' | 'C'
@@ -585,7 +585,7 @@ export interface MapFactInput {
   statement: string
   dimension: 'within' | 'between' | 'around' | 'through'
   layer: 'state' | 'trait' | 'adaptation' | 'narrative'
-  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression' | 'relationship-story' | 'situational-signature' | 'roles-and-strategies' | 'life-context-story'
+  component: 'state' | 'context' | 'dispositions' | 'motivations' | 'values' | 'cognition' | 'identity' | 'interpersonal-orientation' | 'behavioral-expression'
   fundamentalQuestion?: 'what-am-i-like' | 'what-drives-me' | 'what-matters-to-me' | 'how-do-i-see-the-world' | 'who-am-i' | 'how-do-i-relate' | 'how-do-i-handle-closeness' | 'how-do-i-handle-conflict' | 'how-do-i-communicate' | 'how-do-i-act-in-groups' | 'what-is-happening-now' | 'what-am-i-responding-to' | 'how-does-my-environment-shape-me' | 'when-do-my-tendencies-shift'
   source: 'guided' | 'imported'
   framework?: string

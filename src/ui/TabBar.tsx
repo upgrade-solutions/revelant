@@ -4,7 +4,7 @@ import { Bloom } from './Bloom'
 import { CircleIcon, ContextIcon, CoreIcon, CourseIcon } from './icons'
 
 const tabs = [
-  { to: '/today', label: 'Today', icon: <Bloom size={24} variant="light" /> },
+  { to: '/today', label: 'Today', icon: <Bloom size={24} /> },
   { to: '/core', label: 'Core', icon: <CoreIcon />, color: 'var(--core-ink)' },
   { to: '/circle', label: 'Circle', icon: <CircleIcon />, color: 'var(--circle-ink)' },
   { to: '/context', label: 'Context', icon: <ContextIcon />, color: 'var(--context-ink)' },

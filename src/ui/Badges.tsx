@@ -37,7 +37,7 @@ export function ConfidenceDots({ confidence }: { confidence?: 'low' | 'medium' |
   )
 }
 
-export const dimensionWords: Record<string, string> = {
+const dimensionWords: Record<string, string> = {
   within: 'Within',
   between: 'Between',
   around: 'Around',

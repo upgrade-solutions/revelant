@@ -14,7 +14,7 @@ export const safetyCard = {
   ],
 } as const
 
-export const crisisPhrases = [
+const crisisPhrases = [
   'suicide',
   'suicidal',
   'kill myself',

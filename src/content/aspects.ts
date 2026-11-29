@@ -153,7 +153,7 @@ export const contextAspects: ProductAspects = {
 
 // Provisional: Course doesn't have agreed aspects yet. Until it does, it uses
 // the components its guided questions already land on.
-export const courseAspects: ProductAspects = {
+const courseAspects: ProductAspects = {
   product: 'course',
   dimension: 'through',
   provisional: true,
@@ -182,13 +182,3 @@ export const questionById = Object.fromEntries(fundamentalQuestions.map((q) => [
   FundamentalQuestionId,
   FundamentalQuestion
 >
-
-export const aspectById = Object.fromEntries(
-  [...coreAspects.aspects, ...circleAspects.aspects, ...contextAspects.aspects].map((a) => [a.id, a]),
-) as Partial<Record<AspectId, Aspect>>
-
-/** The fundamental question an aspect answers, when it answers exactly one (all of Core). */
-export function soleQuestionFor(aspect: string): FundamentalQuestionId | undefined {
-  const qs = fundamentalQuestions.filter((q) => q.aspect === aspect)
-  return qs.length === 1 ? qs[0]!.id : undefined
-}

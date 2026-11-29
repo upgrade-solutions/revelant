@@ -189,11 +189,7 @@
             "cognition",
             "identity",
             "interpersonal-orientation",
-            "behavioral-expression",
-            "relationship-story",
-            "situational-signature",
-            "roles-and-strategies",
-            "life-context-story"
+            "behavioral-expression"
           ],
           "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances)."
         },
@@ -302,11 +298,7 @@
             "cognition",
             "identity",
             "interpersonal-orientation",
-            "behavioral-expression",
-            "relationship-story",
-            "situational-signature",
-            "roles-and-strategies",
-            "life-context-story"
+            "behavioral-expression"
           ],
           "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances)."
         },
@@ -899,11 +891,7 @@
             "cognition",
             "identity",
             "interpersonal-orientation",
-            "behavioral-expression",
-            "relationship-story",
-            "situational-signature",
-            "roles-and-strategies",
-            "life-context-story"
+            "behavioral-expression"
           ],
           "description": "The aspect on the grid (docs/content/aspects.md). Core: dispositions, motivations, values, cognition, identity. Circle: interpersonal-orientation, behavioral-expression. Context: state (temporary condition), context (surrounding circumstances)."
         },

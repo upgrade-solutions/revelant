@@ -32,17 +32,14 @@ export type ProfileItem = {
 
 const layerOfComponent: Record<string, string> = {
   state: 'state',
+  context: 'adaptation',
   dispositions: 'trait',
   'interpersonal-orientation': 'trait',
-  'situational-signature': 'trait',
   motivations: 'adaptation',
   values: 'adaptation',
   cognition: 'adaptation',
   'behavioral-expression': 'adaptation',
-  'roles-and-strategies': 'adaptation',
   identity: 'narrative',
-  'relationship-story': 'narrative',
-  'life-context-story': 'narrative',
 }
 
 export function profileItems(store: Store): ProfileItem[] {

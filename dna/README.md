@@ -24,7 +24,7 @@ The domain model for the prototype, in DNA's operational grammar:
 - summit
 
 ## Status
-- **Checked:** on November 29, 2026, both documents passed DNA MCP `apply` with `dryRun: true` (would create `revelant` v1 and `revelant-behaviour` v1, no issues). This was re-run after guided questions and imports were added, and again after the Core, Circle and Context aspects and `fundamentalQuestion` were added (no issues).
+- **Checked:** on November 29, 2026, both documents passed DNA MCP `apply` with `dryRun: true` (would create `revelant` v1 and `revelant-behaviour` v1, no issues). This was re-run after guided questions and imports were added, and again after the Core, Circle and Context aspects and `fundamentalQuestion` were added and the unused components (`relationship-story`, `situational-signature`, `roles-and-strategies`, `life-context-story`) were removed (no issues).
 - **Not saved** to any DNA Workspace. Save only when Tim asks.
 
 ## How the prototype uses them

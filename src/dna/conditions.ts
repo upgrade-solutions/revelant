@@ -8,7 +8,7 @@ export type ConditionSubjects = {
   context: { now: string }
 }
 
-export class UnsupportedConditionError extends Error {
+class UnsupportedConditionError extends Error {
   readonly kind = 'unsupported-condition'
   constructor(detail: string) {
     super(`unsupported-condition: ${detail}`)

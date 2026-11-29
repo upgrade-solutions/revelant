@@ -48,7 +48,8 @@ function placementFor(values: Record<string, unknown>): Placement {
   return {}
 }
 
-// Components that no longer hold guided answers (they moved onto aspects).
+// Components that no longer exist in the DNA (removed when the aspects arrived);
+// records still holding them are re-placed by their template.
 const LEGACY = new Set([OLD, 'relationship-story', 'situational-signature', 'life-context-story'])
 
 function migrateRecord<R extends DnaRecord>(rec: R): R {

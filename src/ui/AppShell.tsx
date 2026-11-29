@@ -11,7 +11,7 @@ export function AppShell() {
     <div className="shell">
       <header className="topbar">
         <Link to="/today" className="brand" aria-label="Revelant, go to Today">
-          <Bloom size={24} variant="light" />
+          <Bloom size={24} />
           <Wordmark size={18} />
         </Link>
         <div className="row">

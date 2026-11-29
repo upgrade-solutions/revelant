@@ -1,6 +1,6 @@
 import { perform } from '../dna/runtime'
 import type { ProfileItem } from '../domain/profileView'
-import { ConfidenceDots, DimensionChip, SimulatedBadge, SourceBadge, TierBadge } from './Badges'
+import { ConfidenceDots, SimulatedBadge, SourceBadge, TierBadge } from './Badges'
 
 export const constructLabels: Record<string, string> = {
   extraversion: 'Extraversion',
@@ -24,13 +24,12 @@ export function itemText(item: ProfileItem): string {
 }
 
 /** One score or fact, with its source, tier, confidence, and keep/remove for facts. */
-export function ItemCard({ item, showDimension = false, compact = false }: { item: ProfileItem; showDimension?: boolean; compact?: boolean }) {
+export function ItemCard({ item, compact = false }: { item: ProfileItem; compact?: boolean }) {
   const canReview = item.kind === 'fact' && item.status === 'proposed' && !compact
   return (
     <article className={`item ${item.reflectionOnly ? 'item-reflection' : ''} ${compact ? 'item-compact' : ''}`}>
       <p className="item-text">{itemText(item)}</p>
       <div className="item-meta">
-        {showDimension && <DimensionChip dimension={item.dimension} />}
         <SourceBadge source={item.source} />
         {item.simulated && <SimulatedBadge />}
         <TierBadge tier={item.tier} />
