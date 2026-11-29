@@ -1,10 +1,14 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { profileItems, type ProfileItem } from '../../domain/profileView'
+import { useStore } from '../../store/useStore'
 import { BackIcon } from '../../ui/icons'
+import { ItemCard } from '../../ui/ItemCard'
 
 const rows = [
-  { id: 'within', label: 'Within', product: 'Core', color: 'var(--core-ink)' },
-  { id: 'between', label: 'Between', product: 'Circle', color: 'var(--circle-ink)' },
-  { id: 'around', label: 'Around', product: 'Context', color: 'var(--context-ink)' },
+  { id: 'within', label: 'Within', product: 'core', color: 'var(--core-ink)' },
+  { id: 'between', label: 'Between', product: 'circle', color: 'var(--circle-ink)' },
+  { id: 'around', label: 'Around', product: 'context', color: 'var(--context-ink)' },
 ] as const
 const columns = [
   { id: 'state', label: 'Now' },
@@ -13,8 +17,13 @@ const columns = [
   { id: 'narrative', label: 'Story' },
 ] as const
 
-/** Everything known about the person, placed on the grid. Empty until Phases 1–3 add content. */
+/** Everything known about the person, placed on the grid. Sources sit side by side, never merged. */
 export function Profile() {
+  const store = useStore()
+  const items = useMemo(() => profileItems(store), [store])
+  const at = (dimension: string, layer: string) => items.filter((i) => i.dimension === dimension && i.layer === layer)
+  const through = items.filter((i) => i.dimension === 'through')
+
   return (
     <main className="screen stack">
       <Link to="/today" className="back">
@@ -24,39 +33,54 @@ export function Profile() {
       <p className="muted">
         Everything Revelant knows about you, placed on one map. Each source keeps its own label, side by side.
       </p>
+      <Link to="/import" className="button button-secondary">
+        Bring in a result from another test
+      </Link>
 
-      <div className="grid" role="table" aria-label="Your profile grid">
-        <div role="row" className="grid-row grid-head">
-          <span role="columnheader" />
-          {columns.map((c) => (
-            <span role="columnheader" key={c.id}>
-              {c.label}
-            </span>
-          ))}
-        </div>
-        {rows.map((r) => (
-          <div role="row" className="grid-row" key={r.id}>
-            <span role="rowheader" className="grid-rowhead" style={{ color: r.color }}>
-              {r.label}
-            </span>
+      {rows.map((r) => (
+        <section key={r.id} className="grid-section" aria-labelledby={`row-${r.id}`}>
+          <h2 id={`row-${r.id}`} className="grid-rowhead" style={{ color: r.color }}>
+            {r.label}
+          </h2>
+          <div className="grid-cells">
             {columns.map((c) => (
-              <span role="cell" key={c.id} className="grid-cell">
-                <span className="visually-hidden">
-                  {r.label}, {c.label}:{' '}
-                </span>
-                Nothing yet
-              </span>
+              <Cell key={c.id} label={c.label} items={at(r.id, c.id)} invite={`/${r.product}`} />
             ))}
           </div>
-        ))}
-      </div>
+        </section>
+      ))}
 
-      <section className="through-strip">
-        <p className="eyebrow" style={{ color: 'var(--course-ink)' }}>
+      <section className="through-strip stack-sm" aria-labelledby="row-through">
+        <h2 id="row-through" className="grid-rowhead" style={{ color: 'var(--course-ink)' }}>
           Through
-        </p>
-        <p className="muted small">Your path over time shows up here as you check in and climb.</p>
+        </h2>
+        {through.length ? (
+          through.map((i) => <ItemCard key={i.id} item={i} compact />)
+        ) : (
+          <p className="muted small">
+            Your path over time. <Link to="/course">Answer a few questions in Course</Link> to start it.
+          </p>
+        )}
       </section>
     </main>
+  )
+}
+
+function Cell({ label, items, invite }: { label: string; items: ProfileItem[]; invite: string }) {
+  return (
+    <div className="grid-cell">
+      <p className="grid-cell-label">{label}</p>
+      {items.length ? (
+        <div className="stack-xs">
+          {items.map((i) => (
+            <ItemCard key={i.id} item={i} compact />
+          ))}
+        </div>
+      ) : (
+        <Link to={invite} className="grid-empty">
+          Nothing yet
+        </Link>
+      )}
+    </div>
   )
 }

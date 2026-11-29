@@ -219,7 +219,8 @@ export function perform<A extends ActionId>(actionId: A, options: PerformOptions
 
   // 7. Apply.
   const at = now()
-  const records: Store['records'] = { ...store.records }
+  // Untyped view for the generic write; Store['records'] is keyed per entity.
+  const records: Partial<Record<EntityId, DnaRecord[]>> = { ...(store.records as Partial<Record<EntityId, DnaRecord[]>>) }
   const put = (rec: DnaRecord) => {
     const list = records[rec.entity] ?? []
     const i = list.findIndex((r) => r.id === rec.id)
@@ -276,7 +277,7 @@ export function perform<A extends ActionId>(actionId: A, options: PerformOptions
     if (fromState !== undefined) event.from = String(fromState)
     event.to = action.transition.to
   }
-  save({ ...store, records, history: [...store.history, event] })
+  save({ ...store, records: records as Store['records'], history: [...store.history, event] })
 
   return { ok: true, record, created } as unknown as PerformResult<A>
 }
@@ -290,8 +291,11 @@ export function query<E extends EntityId>(
   store: Store = load(),
 ): DnaRecord<E>[] {
   const list = (store.records[entity] ?? []) as DnaRecord<E>[]
-  const filtered = filter ? list.filter(filter) : list
-  return [...filtered].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
+  // Newest first. Records made in the same millisecond keep reverse insertion order.
+  const indexed = list.map((r, i) => [r, i] as const).filter(([r]) => !filter || filter(r))
+  return indexed
+    .sort(([a, i], [b, j]) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : j - i))
+    .map(([r]) => r)
 }
 
 export function getRecord(id: string, store: Store = load()): DnaRecord | undefined {

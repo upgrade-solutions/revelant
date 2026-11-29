@@ -53,3 +53,11 @@ export const BackIcon = ({ size = 22 }: IconProps) => (
     <path d="M15 18 9 12l6-6" />
   </svg>
 )
+
+export const HelpIcon = ({ size = 22 }: IconProps) => (
+  <svg {...base(size)}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" />
+    <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+  </svg>
+)

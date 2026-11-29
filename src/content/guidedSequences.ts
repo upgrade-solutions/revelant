@@ -1,0 +1,456 @@
+// docs/content/guided-sequences.md: original reflection prompts, not validated
+// measures. Facts derived from them are self-description with no evidence tier.
+import type { ProductId } from './copy'
+import type { ProfileFactValues } from '../dna/generated'
+
+export type Dimension = 'within' | 'between' | 'around' | 'through'
+
+export type AnswerType =
+  | { kind: 'single' }
+  | { kind: 'multi'; max: number }
+  | { kind: 'scale'; low: string; high: string }
+  | { kind: 'text'; max: number }
+
+export type Option = { id: string; label: string }
+
+export type Question = {
+  id: string
+  text: string
+  type: AnswerType
+  options?: Option[]
+}
+
+/** One answer as stored on a guided-answer record. */
+export type Answer = {
+  choices?: string[]
+  rating?: number
+  text?: string
+  skipped?: boolean
+}
+
+export type FactDraft = {
+  statement: string
+  dimension: NonNullable<ProfileFactValues['dimension']>
+  layer: NonNullable<ProfileFactValues['layer']>
+  component: NonNullable<ProfileFactValues['component']>
+  confidence: NonNullable<ProfileFactValues['confidence']>
+}
+
+export type Sequence = {
+  id: string
+  dimension: Dimension
+  product: ProductId
+  title: string
+  intro: string
+  questions: Question[]
+  /** The fact templates: every fact whose answers are present. */
+  facts: (answers: Record<string, Answer>) => FactDraft[]
+}
+
+export const GUIDED_FRAMEWORK = 'Revelant guided reflection'
+
+// ---------- helpers ----------
+
+const lowerFirst = (s: string) => (s ? s[0]!.toLowerCase() + s.slice(1) : s)
+const trimEnd = (s: string) => s.trim().replace(/[.!\s]+$/, '')
+
+/** "a", "a and b", "a, b and c" (or "or"). */
+export function listOf(items: string[], conj: 'and' | 'or' = 'and'): string {
+  if (items.length <= 1) return items.join('')
+  return `${items.slice(0, -1).join(', ')} ${conj} ${items.at(-1)}`
+}
+
+function makeReader(questions: Question[], answers: Record<string, Answer>) {
+  const byId = new Map(questions.map((q) => [q.id, q]))
+  const given = (id: string) => {
+    const a = answers[id]
+    return a && !a.skipped ? a : undefined
+  }
+  return {
+    labels(id: string): string[] | undefined {
+      const a = given(id)
+      const q = byId.get(id)
+      if (!a?.choices?.length || !q?.options) return undefined
+      return a.choices.map((c) => q.options!.find((o) => o.id === c)?.label ?? c)
+    },
+    choice(id: string): string | undefined {
+      return given(id)?.choices?.[0]
+    },
+    rating(id: string): number | undefined {
+      return given(id)?.rating
+    },
+    text(id: string): string | undefined {
+      const t = given(id)?.text?.trim()
+      return t ? trimEnd(t) : undefined
+    },
+  }
+}
+
+const scale = (low: string, high: string): AnswerType => ({ kind: 'scale', low, high })
+const TEXT: AnswerType = { kind: 'text', max: 140 }
+const SINGLE: AnswerType = { kind: 'single' }
+const opts = (pairs: [string, string][]): Option[] => pairs.map(([id, label]) => ({ id, label }))
+
+// ---------- Within · Core ----------
+
+const withinQuestions: Question[] = [
+  {
+    id: 'wm-values',
+    text: 'Which of these matter most to you right now?',
+    type: { kind: 'multi', max: 3 },
+    options: opts([
+      ['self-direction', 'Choosing my own path'],
+      ['stimulation', 'New experiences and challenge'],
+      ['enjoyment', 'Enjoying life'],
+      ['achievement', 'Being good at what I do'],
+      ['influence', 'Having influence and resources'],
+      ['security', 'Safety and stability'],
+      ['harmony', 'Getting along and meeting expectations'],
+      ['tradition', 'Honoring my traditions or faith'],
+      ['care', 'Caring for the people close to me'],
+      ['fairness', 'Fairness and caring for the wider world'],
+    ]),
+  },
+  { id: 'wm-autonomy', text: 'Lately, how free do you feel to make your own choices?', type: scale('Not at all', 'Completely') },
+  { id: 'wm-competence', text: 'Lately, how capable do you feel at the things you do?', type: scale('Not at all', 'Completely') },
+  { id: 'wm-relatedness', text: 'Lately, how connected do you feel to people who matter to you?', type: scale('Not at all', 'Completely') },
+  {
+    id: 'wm-energy',
+    text: 'After a long day, what gives you energy back?',
+    type: SINGLE,
+    options: opts([
+      ['alone', 'Time on my own'],
+      ['people', 'Time with people'],
+      ['hands', 'Making or fixing something'],
+      ['learning', 'Learning something'],
+      ['moving', 'Moving my body'],
+      ['resting', 'Just resting'],
+    ]),
+  },
+  { id: 'wm-chapter', text: 'If this season of your life were a book chapter, what would you call it?', type: TEXT },
+]
+
+const needNames: Record<string, string> = {
+  'wm-autonomy': 'free to choose',
+  'wm-competence': 'capable',
+  'wm-relatedness': 'connected',
+}
+
+// ---------- Between · Circle ----------
+
+const betweenQuestions: Question[] = [
+  {
+    id: 'bc-closeness',
+    text: 'When someone starts getting close to you, you usually…',
+    type: SINGLE,
+    options: opts([
+      ['lean-in', 'Lean in'],
+      ['need-space', 'Like it, but need some space too'],
+      ['hold-back', "Hold back until I'm sure"],
+      ['depends', 'It depends a lot on the person'],
+    ]),
+  },
+  {
+    id: 'bc-conflict',
+    text: 'In a disagreement, your first move is usually to…',
+    type: SINGLE,
+    options: opts([
+      ['talk-now', 'Talk it through right away'],
+      ['pause', 'Take time before talking'],
+      ['smooth', 'Smooth it over'],
+      ['stand', 'Stand my ground'],
+      ['quiet', 'Go quiet'],
+    ]),
+  },
+  { id: 'bc-repair', text: 'After a conflict, how easy is it for you to repair things?', type: scale('Very hard', 'Very easy') },
+  {
+    id: 'bc-cared-for',
+    text: 'You feel most cared for when someone…',
+    type: { kind: 'multi', max: 2 },
+    options: opts([
+      ['time', 'Makes time for me'],
+      ['words', 'Tells me what they appreciate'],
+      ['help', 'Helps with something practical'],
+      ['listens', 'Listens without trying to fix it'],
+      ['remembers', 'Remembers the small things'],
+    ]),
+  },
+  { id: 'bc-story', text: 'Finish the sentence: “With people, I’m the one who…”', type: TEXT },
+]
+
+// Option labels are first person; facts speak to "you".
+const toYou = (s: string) =>
+  s
+    .replace(/\bI'm\b/g, "you're")
+    .replace(/\bI\b/g, 'you')
+    .replace(/\bme\b/g, 'you')
+    .replace(/\bmy\b/g, 'your')
+
+// ---------- Around · Context ----------
+
+const aroundQuestions: Question[] = [
+  {
+    id: 'as-season',
+    text: 'Which best describes your season right now?',
+    type: SINGLE,
+    options: opts([
+      ['building', 'Building something'],
+      ['steady', 'Steady'],
+      ['stretched', 'Stretched thin'],
+      ['starting-over', 'Starting over'],
+      ['recovering', 'Recovering'],
+      ['exploring', 'Exploring'],
+    ]),
+  },
+  {
+    id: 'as-best',
+    text: 'You tend to be at your best when there’s…',
+    type: { kind: 'multi', max: 2 },
+    options: opts([
+      ['duty', 'Clear work to do'],
+      ['intellect', 'Ideas to dig into'],
+      ['adversity', 'A challenge to overcome'],
+      ['positivity', 'Warmth and good news'],
+      ['sociality', 'People around'],
+      ['solitude', 'Quiet time on my own'],
+    ]),
+  },
+  {
+    id: 'as-hard',
+    text: 'Situations that bring out your hardest side usually have…',
+    type: { kind: 'multi', max: 2 },
+    options: opts([
+      ['duty', 'Too many demands'],
+      ['negativity', 'Tension or criticism'],
+      ['deception', 'Hidden agendas'],
+      ['adversity', 'Things going wrong'],
+      ['sociality', 'Too many people'],
+      ['solitude', 'Too much time alone'],
+    ]),
+  },
+  { id: 'as-rest', text: 'How rested do you feel this season?', type: scale('Running on empty', 'Well rested') },
+  { id: 'as-story', text: 'What has life been asking of you lately?', type: TEXT },
+]
+
+const restWords = ['running on empty', 'low on rest', 'somewhat rested', 'fairly rested', 'well rested']
+
+// ---------- Through · Course ----------
+
+const throughQuestions: Question[] = [
+  {
+    id: 'tp-where',
+    text: 'Where would you most like to grow right now?',
+    type: SINGLE,
+    options: opts([
+      ['within', 'Understanding myself'],
+      ['between', 'How I relate to people'],
+      ['around', 'How I handle my circumstances'],
+    ]),
+  },
+  {
+    id: 'tp-direction',
+    text: 'Is that more about…',
+    type: SINGLE,
+    options: opts([
+      ['inward', 'Reading what comes at me more clearly'],
+      ['outward', 'Responding in ways that land the way I mean'],
+    ]),
+  },
+  { id: 'tp-switchback', text: 'Think of a hard stretch you came through. What helped you get through it?', type: TEXT },
+  {
+    id: 'tp-pace',
+    text: 'What pace of growth suits you?',
+    type: SINGLE,
+    options: opts([
+      ['steady', 'Slow and steady'],
+      ['bursts', 'Short bursts'],
+      ['flexible', 'When life allows'],
+    ]),
+  },
+]
+
+const growWhere: Record<string, string> = {
+  within: 'Within: understanding yourself',
+  between: 'Between: how you relate to people',
+  around: 'Around: how you handle your circumstances',
+}
+const growHow: Record<string, string> = { inward: 'reading what comes at you', outward: 'how you respond' }
+const paceWords: Record<string, string> = { steady: 'slow and steady', bursts: 'short-burst', flexible: 'flexible' }
+
+// ---------- sequences ----------
+
+export const sequences: Sequence[] = [
+  {
+    id: 'within-what-matters',
+    dimension: 'within',
+    product: 'core',
+    title: 'What matters to you',
+    intro: 'Six quick questions about your values, your needs and this chapter of your life.',
+    questions: withinQuestions,
+    facts(answers) {
+      const r = makeReader(withinQuestions, answers)
+      const out: FactDraft[] = []
+      const values = r.labels('wm-values')
+      if (values) {
+        out.push({
+          statement: `What matters most to you right now: ${listOf(values.map((v) => toYou(lowerFirst(v))))}.`,
+          dimension: 'within', layer: 'adaptation', component: 'motivations-values-cognition', confidence: 'medium',
+        })
+      }
+      const needs = (['wm-autonomy', 'wm-competence', 'wm-relatedness'] as const).map((id) => [id, r.rating(id)] as const)
+      if (needs.every(([, v]) => v !== undefined)) {
+        const lowest = [...needs].sort((a, b) => a[1]! - b[1]!)[0]!
+        out.push({
+          statement:
+            lowest[1]! <= 2
+              ? `Lately, feeling ${needNames[lowest[0]]} is the need that feels least met.`
+              : 'Your needs for choice, capability and connection feel fairly well met lately.',
+          dimension: 'within', layer: 'state', component: 'state', confidence: 'low',
+        })
+      }
+      const energy = r.labels('wm-energy')?.[0]
+      if (energy) {
+        out.push({
+          statement: `After a long day, ${toYou(lowerFirst(energy))} gives you energy back.`,
+          dimension: 'within', layer: 'adaptation', component: 'motivations-values-cognition', confidence: 'medium',
+        })
+      }
+      const chapter = r.text('wm-chapter')
+      if (chapter) {
+        out.push({
+          statement: `You'd call this chapter of your life “${chapter}”.`,
+          dimension: 'within', layer: 'narrative', component: 'identity', confidence: 'medium',
+        })
+      }
+      return out
+    },
+  },
+  {
+    id: 'between-how-i-connect',
+    dimension: 'between',
+    product: 'circle',
+    title: 'How you connect',
+    intro: 'Five questions about closeness, disagreement and feeling cared for.',
+    questions: betweenQuestions,
+    facts(answers) {
+      const r = makeReader(betweenQuestions, answers)
+      const out: FactDraft[] = []
+      const close = r.choice('bc-closeness')
+      if (close) {
+        const phrase =
+          close === 'depends' ? 'find it depends a lot on the person' : toYou(lowerFirst(r.labels('bc-closeness')![0]!))
+        out.push({
+          statement: `When someone gets close, you tend to ${phrase}.`,
+          dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', confidence: 'medium',
+        })
+      }
+      const conflict = r.labels('bc-conflict')?.[0]
+      if (conflict) {
+        const repair = r.rating('bc-repair')
+        let statement = `In a disagreement, your first move is to ${toYou(lowerFirst(conflict))}.`
+        if (repair !== undefined && repair <= 2) statement += ' Repair afterward can feel hard, which makes it a well-worn place to grow.'
+        if (repair !== undefined && repair >= 4) statement += ' Repair comes fairly easily to you.'
+        out.push({ statement, dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', confidence: 'medium' })
+      }
+      const cared = r.labels('bc-cared-for')
+      if (cared) {
+        out.push({
+          statement: `You feel most cared for when someone ${listOf(cared.map((c) => toYou(lowerFirst(c))), 'or')}.`,
+          dimension: 'between', layer: 'adaptation', component: 'interpersonal-orientation', confidence: 'medium',
+        })
+      }
+      const story = r.text('bc-story')
+      if (story) {
+        out.push({
+          statement: `With people, you're the one who ${lowerFirst(story)}.`,
+          dimension: 'between', layer: 'narrative', component: 'relationship-story', confidence: 'medium',
+        })
+      }
+      return out
+    },
+  },
+  {
+    id: 'around-your-season',
+    dimension: 'around',
+    product: 'context',
+    title: 'Your season',
+    intro: 'Five questions about the season you’re in and the situations that bring out your best.',
+    questions: aroundQuestions,
+    facts(answers) {
+      const r = makeReader(aroundQuestions, answers)
+      const out: FactDraft[] = []
+      const season = r.labels('as-season')?.[0]
+      if (season) {
+        out.push({
+          statement: `You'd describe this season as ${lowerFirst(season)}.`,
+          dimension: 'around', layer: 'state', component: 'state', confidence: 'medium',
+        })
+      }
+      const best = r.labels('as-best')
+      const hard = r.labels('as-hard')
+      if (best && hard) {
+        const fmt = (xs: string[]) => listOf(xs.map((x) => toYou(lowerFirst(x))))
+        out.push({
+          statement: `You tend to do your best when there's ${fmt(best)}, and find it harder when there's ${fmt(hard)}.`,
+          dimension: 'around', layer: 'trait', component: 'situational-signature', confidence: 'low',
+        })
+      }
+      const rest = r.rating('as-rest')
+      if (rest !== undefined) {
+        out.push({
+          statement: `You feel ${restWords[rest - 1]} this season.`,
+          dimension: 'around', layer: 'state', component: 'state', confidence: 'medium',
+        })
+      }
+      const story = r.text('as-story')
+      if (story) {
+        out.push({
+          statement: `Lately, life has been asking you to ${lowerFirst(story)}.`,
+          dimension: 'around', layer: 'narrative', component: 'life-context-story', confidence: 'medium',
+        })
+      }
+      return out
+    },
+  },
+  {
+    id: 'through-your-path',
+    dimension: 'through',
+    product: 'course',
+    title: 'Your path',
+    intro: 'Four questions about where you’d like to grow and what has carried you before.',
+    questions: throughQuestions,
+    facts(answers) {
+      const r = makeReader(throughQuestions, answers)
+      const out: FactDraft[] = []
+      const where = r.choice('tp-where')
+      if (where) {
+        const how = r.choice('tp-direction')
+        out.push({
+          statement: `You'd most like to grow in ${growWhere[where]}${how ? `, especially ${growHow[how]}` : ''}.`,
+          dimension: 'through', layer: 'adaptation', component: 'motivations-values-cognition', confidence: 'medium',
+        })
+      }
+      const helped = r.text('tp-switchback')
+      if (helped) {
+        out.push({
+          statement: `When things got hard before, ${lowerFirst(helped)} helped you through.`,
+          dimension: 'through', layer: 'narrative', component: 'identity', confidence: 'medium',
+        })
+      }
+      const pace = r.choice('tp-pace')
+      if (pace) {
+        out.push({
+          statement: `A ${paceWords[pace]} pace suits your growth.`,
+          dimension: 'through', layer: 'adaptation', component: 'motivations-values-cognition', confidence: 'medium',
+        })
+      }
+      return out
+    },
+  },
+]
+
+export const sequenceById = Object.fromEntries(sequences.map((s) => [s.id, s])) as Record<string, Sequence>
+
+export function sequenceForProduct(product: ProductId): Sequence {
+  return sequences.find((s) => s.product === product)!
+}

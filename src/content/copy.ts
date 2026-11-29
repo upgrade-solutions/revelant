@@ -64,9 +64,6 @@ export const products: Product[] = [
 
 export const productById = Object.fromEntries(products.map((p) => [p.id, p])) as Record<ProductId, Product>
 
-export const promise = 'Get to know yourself across four dimensions, at your own pace.'
-export const hikingFraming =
-  'Think of it as a trail: you set the pace, take rest stops, and pick your own summits.'
 export const notice =
   'Revelant is for self-understanding and coaching, not therapy. Your data stays on this device and you can erase it any time.'
 export const notCrisisService =

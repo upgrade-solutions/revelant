@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
-import { exportFileName, exportJson, importJson } from '../../store/storage'
+import { Link, useNavigate } from 'react-router-dom'
+import { clearAll, exportFileName, exportJson, importJson } from '../../store/storage'
+import { useProfile } from '../../store/useProfile'
 import { Card } from '../../ui/Card'
 import { NeedHelpLink } from '../../ui/SafetyCard'
 import { ClearDataButton } from './ClearDataButton'
@@ -17,6 +19,8 @@ function download(text: string, fileName: string) {
 
 export function Settings() {
   const fileInput = useRef<HTMLInputElement>(null)
+  const profile = useProfile()
+  const navigate = useNavigate()
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
 
   async function onImport(file: File | undefined) {
@@ -64,6 +68,30 @@ export function Settings() {
       </Card>
 
       <Card>
+        <h2 className="card-title">Results and sample people</h2>
+        <div className="stack-sm">
+          <Link to="/import" className="button button-secondary">
+            Bring in a result from another test
+          </Link>
+          <Link to="/people" className="button button-secondary">
+            {profile?.values.isSample ? 'Switch sample person' : 'Explore a sample person'}
+          </Link>
+          {profile?.values.isSample && (
+            <button
+              type="button"
+              className="button button-ghost"
+              onClick={() => {
+                clearAll()
+                navigate('/welcome', { replace: true })
+              }}
+            >
+              Leave sample
+            </button>
+          )}
+        </div>
+      </Card>
+
+      <Card>
         <h2 className="card-title">Erase everything</h2>
         <p className="muted">Removes all your answers, check-ins and plans from this device and starts over.</p>
         <ClearDataButton />
@@ -74,7 +102,7 @@ export function Settings() {
         <p className="muted">
           Revelant is for self-understanding and coaching, not therapy, and it isn't a crisis service.
         </p>
-        <NeedHelpLink className="button button-secondary" />
+        <NeedHelpLink className="button button-secondary" withText />
       </Card>
     </main>
   )

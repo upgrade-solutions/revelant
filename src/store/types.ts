@@ -25,7 +25,7 @@ export type Store = {
   schema: 1
   /** DNA document versions the data was written under. */
   dna: { structure: number; behaviour: number }
-  records: Partial<Record<EntityId, DnaRecord[]>>
+  records: { [E in EntityId]?: DnaRecord<E>[] }
   /** Append-only, for the trail and debugging. */
   history: HistoryEvent[]
 }

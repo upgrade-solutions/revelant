@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { safetyCard } from '../content/safety'
+import { HelpIcon } from './icons'
 
 function withBold(text: string): ReactNode[] {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
@@ -56,11 +57,28 @@ function SafetyDialog({ open, onClose }: { open: boolean; onClose: () => void })
   )
 }
 
-export function NeedHelpLink({ className = 'link-quiet' }: { className?: string }) {
+/**
+ * Opens the safety card. Shows a help icon by default (labeled "Need help now?"
+ * for screen readers and on hover); pass `withText` for a full labeled button.
+ */
+export function NeedHelpLink({ className, withText = false }: { className?: string; withText?: boolean }) {
   const show = useShowSafetyCard()
+  if (withText) {
+    return (
+      <button type="button" className={className ?? 'link-quiet'} onClick={show}>
+        Need help now?
+      </button>
+    )
+  }
   return (
-    <button type="button" className={className} onClick={show}>
-      Need help now?
+    <button
+      type="button"
+      className={className ?? 'icon-button'}
+      onClick={show}
+      aria-label="Need help now?"
+      title="Need help now?"
+    >
+      <HelpIcon />
     </button>
   )
 }

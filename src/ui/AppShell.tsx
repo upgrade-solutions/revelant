@@ -3,8 +3,10 @@ import { Wordmark, Bloom } from './Bloom'
 import { SettingsIcon } from './icons'
 import { NeedHelpLink } from './SafetyCard'
 import { TabBar } from './TabBar'
+import { useProfile } from '../store/useProfile'
 
 export function AppShell() {
+  const profile = useProfile()
   return (
     <div className="shell">
       <header className="topbar">
@@ -13,6 +15,11 @@ export function AppShell() {
           <Wordmark size={18} />
         </Link>
         <div className="row">
+          {profile?.values.isSample && (
+            <Link to="/settings" className="badge badge-sample" title="Sample person. Leave or switch in Settings.">
+              Sample · {profile.values.displayName}
+            </Link>
+          )}
           <NeedHelpLink />
           <Link to="/settings" className="icon-button" aria-label="Settings">
             <SettingsIcon />

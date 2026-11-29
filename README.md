@@ -2,7 +2,7 @@
 
 A frontend-only prototype of Revelant: explore your personality across **Within, Between, Around and Through**, with everything stored only in your browser.
 
-**Status:** Phase 0 (foundation) built: DNA runtime, storage, tab shell, Settings. Start here:
+**Status:** Phase 0 built, plus guided questions in all four products, simulated imports (samples + file), and two sample people (Tim, Mercy) replayed through the DNA runtime. Start here:
 1. `CLAUDE.md`: rules for whoever builds this (people or coding agents)
 2. `docs/PLAN.md`: architecture, runtime spec, phases with acceptance criteria
 3. `docs/model-notes.md`: what Revelant is (model, products, brand)

@@ -8,6 +8,9 @@ import { Today } from './features/today/Today'
 import { ProductPage } from './features/ProductPage'
 import { Profile } from './features/profile/Profile'
 import { Settings } from './features/settings/Settings'
+import { ChoosePerson } from './features/people/ChoosePerson'
+import { ImportStart } from './features/import/ImportStart'
+import { ImportReview } from './features/import/ImportReview'
 
 function AppRoutes() {
   const profile = useProfile()
@@ -18,6 +21,7 @@ function AppRoutes() {
       <Routes>
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/getting-started" element={<GettingStarted />} />
+        <Route path="/people" element={<ChoosePerson />} />
         <Route path="*" element={<Navigate to={profile ? '/getting-started' : '/welcome'} replace />} />
       </Routes>
     )
@@ -33,6 +37,9 @@ function AppRoutes() {
         <Route path="/course" element={<ProductPage id="course" />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/import" element={<ImportStart />} />
+        <Route path="/import/:resultId" element={<ImportReview />} />
+        <Route path="/people" element={<ChoosePerson />} />
       </Route>
       <Route path="*" element={<Navigate to="/today" replace />} />
     </Routes>

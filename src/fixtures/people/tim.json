@@ -1,0 +1,27 @@
+{
+  "format": "revelant-person/v1",
+  "id": "tim",
+  "displayName": "Tim",
+  "about": "Enneagram 5w4 · CliftonStrengths: Relator, Learner, Achiever, Belief",
+  "imports": [
+    {
+      "format": "revelant-import/v1",
+      "simulated": true,
+      "note": "Fixture: results as Tim reported them. Not checked with any provider.",
+      "framework": "enneagram",
+      "provider": "Self-reported Enneagram result",
+      "summary": "Type 5w4",
+      "type": { "code": "5", "wing": "4" }
+    },
+    {
+      "format": "revelant-import/v1",
+      "simulated": true,
+      "note": "Fixture: results as Tim reported them. Only theme names are stored.",
+      "framework": "cliftonstrengths",
+      "provider": "Self-reported CliftonStrengths result",
+      "summary": "Top themes: Relator, Learner, Achiever, Belief",
+      "themes": ["Relator", "Learner", "Achiever", "Belief"]
+    }
+  ],
+  "guided": {}
+}
