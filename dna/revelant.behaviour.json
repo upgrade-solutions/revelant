@@ -1,0 +1,2819 @@
+{
+  "dna": "behaviour/v1",
+  "id": "revelant-behaviour",
+  "name": "Revelant behaviour",
+  "description": "What a person can do in the Revelant prototype, the state machines behind each product, and the rules the app enforces. Single person per device; roles separate the person from the app's own scoring and from a (mocked) invited rater.",
+  "domain": "revelant",
+  "roles": [
+    {
+      "id": "self",
+      "name": "You",
+      "description": "The person using Revelant on this device."
+    },
+    {
+      "id": "guide",
+      "name": "Guide",
+      "description": "Revelant's own automation: scores questionnaires and writes templated insights. Never a clinician, never a diagnosis."
+    },
+    {
+      "id": "rater",
+      "name": "Invited rater",
+      "description": "A circle member describing the person. Simulated on the device in the prototype."
+    }
+  ],
+  "actions": [
+    {
+      "id": "create-profile",
+      "entity": "profile",
+      "name": "Create profile",
+      "description": "Start Revelant on this device. Creates the one profile everything else hangs from.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "displayName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "isSample",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "startedAt",
+          "type": "datetime",
+          "required": false
+        }
+      ],
+      "transition": {
+        "to": "onboarding"
+      }
+    },
+    {
+      "id": "finish-onboarding",
+      "entity": "profile",
+      "name": "Finish getting started",
+      "description": "Confirm age (18+) and that Revelant is self-understanding and coaching, not therapy, and that data stays on this device.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "ageConfirmed",
+          "type": "boolean"
+        },
+        {
+          "name": "noticeAcknowledged",
+          "type": "boolean"
+        }
+      ],
+      "transition": {
+        "from": [
+          "onboarding"
+        ],
+        "to": "active"
+      }
+    },
+    {
+      "id": "start-assessment",
+      "entity": "profile",
+      "name": "Start a questionnaire",
+      "description": "Begin one sitting of a questionnaire. Creates an assessment in progress.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "instrument",
+          "type": "enum",
+          "values": [
+            "mini-ipip"
+          ]
+        },
+        {
+          "name": "startedAt",
+          "type": "datetime",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "assessment",
+          "type": "reference",
+          "entity": "assessment"
+        }
+      ]
+    },
+    {
+      "id": "log-check-in",
+      "entity": "profile",
+      "name": "Check in",
+      "description": "Today's check-in: how you are right now and the situation you're in. Feeds the State layer and, over time, your situational signature.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "moment",
+          "type": "datetime"
+        },
+        {
+          "name": "mood",
+          "type": "integer"
+        },
+        {
+          "name": "energy",
+          "type": "integer"
+        },
+        {
+          "name": "stress",
+          "type": "integer"
+        },
+        {
+          "name": "setting",
+          "type": "enum",
+          "values": [
+            "work",
+            "home",
+            "social",
+            "alone",
+            "out-and-about"
+          ]
+        },
+        {
+          "name": "situationTags",
+          "type": "enum",
+          "values": [
+            "duty",
+            "intellect",
+            "adversity",
+            "mating",
+            "positivity",
+            "negativity",
+            "deception",
+            "sociality"
+          ],
+          "many": true,
+          "required": false
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "checkIn",
+          "type": "reference",
+          "entity": "check-in"
+        }
+      ]
+    },
+    {
+      "id": "add-circle-member",
+      "entity": "profile",
+      "name": "Add someone to your circle",
+      "description": "Add a person you relate to. They are stored only on this device.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "relationship",
+          "type": "enum",
+          "values": [
+            "partner",
+            "family",
+            "friend",
+            "colleague",
+            "other"
+          ]
+        },
+        {
+          "name": "closeness",
+          "type": "integer",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "member",
+          "type": "reference",
+          "entity": "circle-member"
+        }
+      ]
+    },
+    {
+      "id": "add-life-role",
+      "entity": "profile",
+      "name": "Add a role to your season",
+      "description": "Add a role or commitment in your current season, with how much it asks and how much support you have.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "work",
+            "family",
+            "community",
+            "self",
+            "other"
+          ]
+        },
+        {
+          "name": "demand",
+          "type": "integer"
+        },
+        {
+          "name": "support",
+          "type": "integer"
+        }
+      ],
+      "output": [
+        {
+          "name": "role",
+          "type": "reference",
+          "entity": "life-role"
+        }
+      ]
+    },
+    {
+      "id": "plan-small-step",
+      "entity": "profile",
+      "name": "Plan a small step",
+      "description": "Name this week's situation and one small step for it.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "weekOf",
+          "type": "datetime"
+        },
+        {
+          "name": "situation",
+          "type": "string"
+        },
+        {
+          "name": "step",
+          "type": "string"
+        }
+      ],
+      "output": [
+        {
+          "name": "smallStep",
+          "type": "reference",
+          "entity": "small-step"
+        }
+      ]
+    },
+    {
+      "id": "draft-summit",
+      "entity": "profile",
+      "name": "Draft a summit",
+      "description": "Draft a growth goal for one dimension and direction, written as an if-then plan, on a well-worn path or your own path.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around"
+          ]
+        },
+        {
+          "name": "direction",
+          "type": "enum",
+          "values": [
+            "inward",
+            "outward"
+          ]
+        },
+        {
+          "name": "zone",
+          "type": "enum",
+          "values": [
+            "well-worn",
+            "own-path"
+          ]
+        },
+        {
+          "name": "ifCue",
+          "type": "string"
+        },
+        {
+          "name": "thenAction",
+          "type": "string"
+        },
+        {
+          "name": "reviewAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "evidenceNote",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "goal",
+          "type": "reference",
+          "entity": "goal"
+        }
+      ]
+    },
+    {
+      "id": "write-rest-stop",
+      "entity": "profile",
+      "name": "Write a rest stop",
+      "description": "The weekly reflection: what went well, what was hard, and the next stretch.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "weekOf",
+          "type": "datetime"
+        },
+        {
+          "name": "wentWell",
+          "type": "string"
+        },
+        {
+          "name": "wasHard",
+          "type": "string"
+        },
+        {
+          "name": "nextStretch",
+          "type": "string"
+        }
+      ],
+      "output": [
+        {
+          "name": "restStop",
+          "type": "reference",
+          "entity": "rest-stop"
+        }
+      ]
+    },
+    {
+      "id": "draft-repair-plan",
+      "entity": "profile",
+      "name": "Draft a repair plan",
+      "description": "Name a conflict pattern and an if-then plan for repairing after it, optionally about one person in your circle.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "pattern",
+          "type": "string"
+        },
+        {
+          "name": "ifCue",
+          "type": "string"
+        },
+        {
+          "name": "thenAction",
+          "type": "string"
+        },
+        {
+          "name": "member",
+          "type": "reference",
+          "entity": "circle-member",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "plan",
+          "type": "reference",
+          "entity": "repair-plan"
+        }
+      ]
+    },
+    {
+      "id": "add-insight",
+      "entity": "profile",
+      "name": "Add an insight",
+      "description": "Record an insight produced from a template, tied to the score it rests on, with direction, tier and confidence.",
+      "actors": [
+        "guide"
+      ],
+      "input": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ]
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "direction",
+          "type": "enum",
+          "values": [
+            "inward",
+            "outward",
+            "interpretation"
+          ]
+        },
+        {
+          "name": "confidence",
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "sourceNote",
+          "type": "string"
+        },
+        {
+          "name": "templateId",
+          "type": "string"
+        },
+        {
+          "name": "score",
+          "type": "reference",
+          "entity": "score",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "insight",
+          "type": "reference",
+          "entity": "insight"
+        }
+      ]
+    },
+    {
+      "id": "answer-item",
+      "entity": "assessment",
+      "name": "Answer an item",
+      "description": "Record the answer to one item, 1 (very inaccurate) to 5 (very accurate). Answering the same item again adds a newer answer; the latest counts. The guide performs it when answers are imported from another app that used the same open instrument.",
+      "actors": [
+        "self",
+        "guide"
+      ],
+      "input": [
+        {
+          "name": "itemId",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer"
+        }
+      ],
+      "output": [
+        {
+          "name": "response",
+          "type": "reference",
+          "entity": "item-response"
+        }
+      ]
+    },
+    {
+      "id": "complete-assessment",
+      "entity": "assessment",
+      "name": "Finish the questionnaire",
+      "description": "Finish the sitting so it can be scored.",
+      "actors": [
+        "self",
+        "guide"
+      ],
+      "input": [
+        {
+          "name": "completedAt",
+          "type": "datetime",
+          "required": false
+        }
+      ],
+      "transition": {
+        "from": [
+          "in-progress"
+        ],
+        "to": "completed"
+      }
+    },
+    {
+      "id": "abandon-assessment",
+      "entity": "assessment",
+      "name": "Stop the questionnaire",
+      "description": "Stop without finishing. Nothing is scored.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "in-progress"
+        ],
+        "to": "abandoned"
+      }
+    },
+    {
+      "id": "add-score",
+      "entity": "assessment",
+      "name": "Add a score",
+      "description": "Record one construct's score from this sitting, placed on the grid. Performed once per construct.",
+      "actors": [
+        "guide"
+      ],
+      "input": [
+        {
+          "name": "construct",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "self",
+            "invited-other",
+            "check-ins",
+            "imported"
+          ]
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ]
+        },
+        {
+          "name": "layer",
+          "type": "enum",
+          "values": [
+            "state",
+            "trait",
+            "adaptation",
+            "narrative"
+          ]
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "framework",
+          "type": "string"
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "rangeLow",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "rangeHigh",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "scoredAt",
+          "type": "datetime"
+        }
+      ],
+      "output": [
+        {
+          "name": "score",
+          "type": "reference",
+          "entity": "score"
+        }
+      ]
+    },
+    {
+      "id": "publish-results",
+      "entity": "assessment",
+      "name": "Publish results",
+      "description": "Mark the sitting's scores complete so results show.",
+      "actors": [
+        "guide"
+      ],
+      "transition": {
+        "from": [
+          "completed"
+        ],
+        "to": "scored"
+      }
+    },
+    {
+      "id": "keep-insight",
+      "entity": "insight",
+      "name": "Keep insight",
+      "description": "This rings true; keep it.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "new"
+        ],
+        "to": "kept"
+      }
+    },
+    {
+      "id": "dismiss-insight",
+      "entity": "insight",
+      "name": "Dismiss insight",
+      "description": "This doesn't fit; set it aside. Disagreement is information, not an error.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "new",
+          "kept"
+        ],
+        "to": "dismissed"
+      }
+    },
+    {
+      "id": "invite-to-rate",
+      "entity": "circle-member",
+      "name": "Invite to describe you",
+      "description": "Draft an invitation for this person to describe you with the same questionnaire. Mocked in the prototype.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "instrument",
+          "type": "enum",
+          "values": [
+            "mini-ipip"
+          ]
+        },
+        {
+          "name": "isMock",
+          "type": "boolean"
+        }
+      ],
+      "output": [
+        {
+          "name": "invite",
+          "type": "reference",
+          "entity": "rater-invite"
+        }
+      ]
+    },
+    {
+      "id": "remove-member",
+      "entity": "circle-member",
+      "name": "Remove from circle",
+      "description": "Remove this person from your circle.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "active"
+        ],
+        "to": "removed"
+      }
+    },
+    {
+      "id": "send-invite",
+      "entity": "rater-invite",
+      "name": "Send invite",
+      "description": "Send the invitation. In the prototype nothing leaves the device; the rater is simulated.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "sentAt",
+          "type": "datetime",
+          "required": false
+        }
+      ],
+      "transition": {
+        "from": [
+          "drafted"
+        ],
+        "to": "awaiting"
+      }
+    },
+    {
+      "id": "record-rating",
+      "entity": "rater-invite",
+      "name": "Record a rating",
+      "description": "Record one construct as the invited person sees you. Performed once per construct.",
+      "actors": [
+        "rater"
+      ],
+      "input": [
+        {
+          "name": "construct",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "self",
+            "invited-other",
+            "check-ins",
+            "imported"
+          ]
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ]
+        },
+        {
+          "name": "layer",
+          "type": "enum",
+          "values": [
+            "state",
+            "trait",
+            "adaptation",
+            "narrative"
+          ]
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "framework",
+          "type": "string"
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "rangeLow",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "rangeHigh",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "scoredAt",
+          "type": "datetime"
+        }
+      ],
+      "output": [
+        {
+          "name": "score",
+          "type": "reference",
+          "entity": "score"
+        }
+      ]
+    },
+    {
+      "id": "finish-rating",
+      "entity": "rater-invite",
+      "name": "Finish rating",
+      "description": "The invited person has finished describing you.",
+      "actors": [
+        "rater"
+      ],
+      "transition": {
+        "from": [
+          "awaiting"
+        ],
+        "to": "completed"
+      }
+    },
+    {
+      "id": "withdraw-invite",
+      "entity": "rater-invite",
+      "name": "Withdraw invite",
+      "description": "Cancel the invitation.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "drafted",
+          "awaiting"
+        ],
+        "to": "withdrawn"
+      }
+    },
+    {
+      "id": "start-practicing",
+      "entity": "repair-plan",
+      "name": "Start practicing",
+      "description": "Start using this repair plan.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "drafting"
+        ],
+        "to": "practicing"
+      }
+    },
+    {
+      "id": "retire-plan",
+      "entity": "repair-plan",
+      "name": "Retire plan",
+      "description": "Stop using this plan, because it's become habit or no longer fits.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "drafting",
+          "practicing"
+        ],
+        "to": "retired"
+      }
+    },
+    {
+      "id": "end-role",
+      "entity": "life-role",
+      "name": "End role",
+      "description": "This role is no longer part of your season.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "active"
+        ],
+        "to": "ended"
+      }
+    },
+    {
+      "id": "mark-step-done",
+      "entity": "small-step",
+      "name": "Mark step done",
+      "description": "You took the step.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "planned"
+        ],
+        "to": "done"
+      }
+    },
+    {
+      "id": "skip-step",
+      "entity": "small-step",
+      "name": "Skip step",
+      "description": "You didn't take the step this week. That's information, not failure.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "planned"
+        ],
+        "to": "skipped"
+      }
+    },
+    {
+      "id": "start-climb",
+      "entity": "goal",
+      "name": "Start the climb",
+      "description": "Commit to this summit and start practicing the if-then plan.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "drafting"
+        ],
+        "to": "active"
+      }
+    },
+    {
+      "id": "log-summit-progress",
+      "entity": "goal",
+      "name": "Log progress",
+      "description": "Record how the if-then plan went.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "moment",
+          "type": "datetime"
+        },
+        {
+          "name": "progress",
+          "type": "enum",
+          "values": [
+            "not-yet",
+            "partly",
+            "did-it"
+          ]
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "checkIn",
+          "type": "reference",
+          "entity": "goal-check-in"
+        }
+      ]
+    },
+    {
+      "id": "pause-climb",
+      "entity": "goal",
+      "name": "Pause",
+      "description": "Take a rest from this summit without giving it up.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "active"
+        ],
+        "to": "paused"
+      }
+    },
+    {
+      "id": "resume-climb",
+      "entity": "goal",
+      "name": "Resume",
+      "description": "Pick the climb back up.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "paused"
+        ],
+        "to": "active"
+      }
+    },
+    {
+      "id": "reach-summit",
+      "entity": "goal",
+      "name": "Reach summit",
+      "description": "You reached this summit.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "active"
+        ],
+        "to": "reached"
+      }
+    },
+    {
+      "id": "release-summit",
+      "entity": "goal",
+      "name": "Release summit",
+      "description": "Let this summit go. Choosing a different route is part of the hike.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "drafting",
+          "active",
+          "paused"
+        ],
+        "to": "released"
+      }
+    },
+    {
+      "id": "start-guided-session",
+      "entity": "profile",
+      "name": "Start a guided sequence",
+      "description": "Begin a short sequence of questions asked inline, one at a time, that adds to your personal intelligence profile.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "sequence",
+          "type": "string"
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ]
+        },
+        {
+          "name": "startedAt",
+          "type": "datetime",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "session",
+          "type": "reference",
+          "entity": "guided-session"
+        }
+      ]
+    },
+    {
+      "id": "answer-question",
+      "entity": "guided-session",
+      "name": "Answer a question",
+      "description": "Answer one guided question, or skip it. Answering again adds a newer answer; the latest counts.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "questionId",
+          "type": "string"
+        },
+        {
+          "name": "choices",
+          "type": "string",
+          "many": true,
+          "required": false
+        },
+        {
+          "name": "rating",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "skipped",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "answer",
+          "type": "reference",
+          "entity": "guided-answer"
+        }
+      ]
+    },
+    {
+      "id": "complete-guided-session",
+      "entity": "guided-session",
+      "name": "Finish the sequence",
+      "description": "Finish so your answers can be added to your profile.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "in-progress"
+        ],
+        "to": "completed"
+      }
+    },
+    {
+      "id": "abandon-guided-session",
+      "entity": "guided-session",
+      "name": "Stop the sequence",
+      "description": "Stop for now. Nothing is added to your profile.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "in-progress"
+        ],
+        "to": "abandoned"
+      }
+    },
+    {
+      "id": "add-fact",
+      "entity": "guided-session",
+      "name": "Add a profile fact",
+      "description": "Turn finished answers into a profile fact using the sequence's template. Performed once per fact.",
+      "actors": [
+        "guide"
+      ],
+      "input": [
+        {
+          "name": "statement",
+          "type": "string"
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ]
+        },
+        {
+          "name": "layer",
+          "type": "enum",
+          "values": [
+            "state",
+            "trait",
+            "adaptation",
+            "narrative"
+          ]
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "guided",
+            "imported"
+          ]
+        },
+        {
+          "name": "framework",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "required": false
+        },
+        {
+          "name": "confidence",
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
+      "output": [
+        {
+          "name": "fact",
+          "type": "reference",
+          "entity": "profile-fact"
+        }
+      ]
+    },
+    {
+      "id": "finish-facts",
+      "entity": "guided-session",
+      "name": "Finish profile facts",
+      "description": "All facts from this sequence have been added for you to review.",
+      "actors": [
+        "guide"
+      ],
+      "transition": {
+        "from": [
+          "completed"
+        ],
+        "to": "profiled"
+      }
+    },
+    {
+      "id": "import-result",
+      "entity": "profile",
+      "name": "Import a result",
+      "description": "Bring in results from another personality test: a file, pasted text, typed-in results or a sample. Simulated in the prototype: nothing is fetched or verified.",
+      "actors": [
+        "self"
+      ],
+      "input": [
+        {
+          "name": "framework",
+          "type": "enum",
+          "values": [
+            "big-five",
+            "hexaco",
+            "mbti-style",
+            "enneagram",
+            "disc",
+            "cliftonstrengths",
+            "via",
+            "attachment",
+            "other"
+          ]
+        },
+        {
+          "name": "providerName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "enum",
+          "values": [
+            "file",
+            "paste",
+            "manual",
+            "sample"
+          ]
+        },
+        {
+          "name": "takenAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "summary",
+          "type": "string"
+        },
+        {
+          "name": "isSimulated",
+          "type": "boolean"
+        }
+      ],
+      "output": [
+        {
+          "name": "result",
+          "type": "reference",
+          "entity": "external-result"
+        }
+      ]
+    },
+    {
+      "id": "map-score",
+      "entity": "external-result",
+      "name": "Map a score",
+      "description": "Place one numeric score from the import on the grid. Only Tier A and B frameworks produce scores.",
+      "actors": [
+        "guide"
+      ],
+      "input": [
+        {
+          "name": "construct",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "self",
+            "invited-other",
+            "check-ins",
+            "imported"
+          ]
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ]
+        },
+        {
+          "name": "layer",
+          "type": "enum",
+          "values": [
+            "state",
+            "trait",
+            "adaptation",
+            "narrative"
+          ]
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "framework",
+          "type": "string"
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "rangeLow",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "rangeHigh",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "scoredAt",
+          "type": "datetime"
+        }
+      ],
+      "output": [
+        {
+          "name": "score",
+          "type": "reference",
+          "entity": "score"
+        }
+      ]
+    },
+    {
+      "id": "map-fact",
+      "entity": "external-result",
+      "name": "Map a fact",
+      "description": "Place one non-numeric finding from the import on the grid, such as a type, a style or top themes.",
+      "actors": [
+        "guide"
+      ],
+      "input": [
+        {
+          "name": "statement",
+          "type": "string"
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ]
+        },
+        {
+          "name": "layer",
+          "type": "enum",
+          "values": [
+            "state",
+            "trait",
+            "adaptation",
+            "narrative"
+          ]
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "guided",
+            "imported"
+          ]
+        },
+        {
+          "name": "framework",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "required": false
+        },
+        {
+          "name": "confidence",
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
+      "output": [
+        {
+          "name": "fact",
+          "type": "reference",
+          "entity": "profile-fact"
+        }
+      ]
+    },
+    {
+      "id": "attach-answers",
+      "entity": "external-result",
+      "name": "Attach item answers",
+      "description": "Create an assessment for item answers imported with the result, so they are re-scored here with the instrument's open key. Only for open instruments.",
+      "actors": [
+        "guide"
+      ],
+      "input": [
+        {
+          "name": "instrument",
+          "type": "enum",
+          "values": [
+            "mini-ipip"
+          ]
+        },
+        {
+          "name": "origin",
+          "type": "enum",
+          "values": [
+            "taken-here",
+            "imported"
+          ]
+        },
+        {
+          "name": "startedAt",
+          "type": "datetime",
+          "required": false
+        }
+      ],
+      "output": [
+        {
+          "name": "assessment",
+          "type": "reference",
+          "entity": "assessment"
+        }
+      ]
+    },
+    {
+      "id": "finish-mapping",
+      "entity": "external-result",
+      "name": "Finish mapping",
+      "description": "Everything in the import has a place on the map and is ready for you to review.",
+      "actors": [
+        "guide"
+      ],
+      "transition": {
+        "from": [
+          "received"
+        ],
+        "to": "mapped"
+      }
+    },
+    {
+      "id": "accept-import",
+      "entity": "external-result",
+      "name": "Add to my profile",
+      "description": "Keep what was mapped from this import in your profile.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "mapped"
+        ],
+        "to": "accepted"
+      }
+    },
+    {
+      "id": "discard-import",
+      "entity": "external-result",
+      "name": "Discard import",
+      "description": "Set this import aside. Its scores and facts stop showing in your profile.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "received",
+          "mapped"
+        ],
+        "to": "discarded"
+      }
+    },
+    {
+      "id": "confirm-fact",
+      "entity": "profile-fact",
+      "name": "This fits",
+      "description": "Confirm this fact belongs in your profile.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "proposed"
+        ],
+        "to": "confirmed"
+      }
+    },
+    {
+      "id": "remove-fact",
+      "entity": "profile-fact",
+      "name": "Not quite",
+      "description": "Take this fact out of your profile. Disagreement is information, not an error.",
+      "actors": [
+        "self"
+      ],
+      "transition": {
+        "from": [
+          "proposed",
+          "confirmed"
+        ],
+        "to": "removed"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "self-finish-onboarding",
+      "name": "Finish getting started",
+      "description": "The person confirms age and the notice.",
+      "action": "finish-onboarding",
+      "actor": "self"
+    },
+    {
+      "id": "self-answer-item",
+      "name": "Answer an item",
+      "description": "The person answers one item.",
+      "action": "answer-item",
+      "actor": "self"
+    },
+    {
+      "id": "self-complete-assessment",
+      "name": "Finish the questionnaire",
+      "description": "The person finishes.",
+      "action": "complete-assessment",
+      "actor": "self"
+    },
+    {
+      "id": "self-abandon-assessment",
+      "name": "Stop the questionnaire",
+      "description": "The person stops.",
+      "action": "abandon-assessment",
+      "actor": "self"
+    },
+    {
+      "id": "guide-add-score",
+      "name": "Score a construct",
+      "description": "The app scores one construct.",
+      "action": "add-score",
+      "actor": "guide"
+    },
+    {
+      "id": "guide-publish-results",
+      "name": "Publish results",
+      "description": "The app publishes the results.",
+      "action": "publish-results",
+      "actor": "guide"
+    },
+    {
+      "id": "self-send-invite",
+      "name": "Send invite",
+      "description": "The person sends the (mock) invitation.",
+      "action": "send-invite",
+      "actor": "self"
+    },
+    {
+      "id": "self-withdraw-invite",
+      "name": "Withdraw invite",
+      "description": "The person cancels it.",
+      "action": "withdraw-invite",
+      "actor": "self"
+    },
+    {
+      "id": "rater-record-rating",
+      "name": "Rate a construct",
+      "description": "The invited person (simulated) rates one construct.",
+      "action": "record-rating",
+      "actor": "rater"
+    },
+    {
+      "id": "rater-finish-rating",
+      "name": "Finish rating",
+      "description": "The invited person (simulated) finishes.",
+      "action": "finish-rating",
+      "actor": "rater"
+    },
+    {
+      "id": "self-start-practicing",
+      "name": "Start practicing",
+      "description": "The person starts the repair plan.",
+      "action": "start-practicing",
+      "actor": "self"
+    },
+    {
+      "id": "self-retire-plan",
+      "name": "Retire plan",
+      "description": "The person retires the plan.",
+      "action": "retire-plan",
+      "actor": "self"
+    },
+    {
+      "id": "self-start-climb",
+      "name": "Start the climb",
+      "description": "The person commits to the summit.",
+      "action": "start-climb",
+      "actor": "self"
+    },
+    {
+      "id": "self-log-summit-progress",
+      "name": "Log progress",
+      "description": "The person records how it went.",
+      "action": "log-summit-progress",
+      "actor": "self"
+    },
+    {
+      "id": "self-pause-climb",
+      "name": "Pause",
+      "description": "The person pauses.",
+      "action": "pause-climb",
+      "actor": "self"
+    },
+    {
+      "id": "self-resume-climb",
+      "name": "Resume",
+      "description": "The person resumes.",
+      "action": "resume-climb",
+      "actor": "self"
+    },
+    {
+      "id": "self-reach-summit",
+      "name": "Reach summit",
+      "description": "The person reaches the summit.",
+      "action": "reach-summit",
+      "actor": "self"
+    },
+    {
+      "id": "self-release-summit",
+      "name": "Release summit",
+      "description": "The person lets it go.",
+      "action": "release-summit",
+      "actor": "self"
+    },
+    {
+      "id": "self-answer-question",
+      "name": "Answer a question",
+      "description": "The person answers or skips one question.",
+      "action": "answer-question",
+      "actor": "self"
+    },
+    {
+      "id": "self-complete-guided-session",
+      "name": "Finish the sequence",
+      "description": "The person finishes.",
+      "action": "complete-guided-session",
+      "actor": "self"
+    },
+    {
+      "id": "self-abandon-guided-session",
+      "name": "Stop the sequence",
+      "description": "The person stops.",
+      "action": "abandon-guided-session",
+      "actor": "self"
+    },
+    {
+      "id": "guide-add-fact",
+      "name": "Derive a fact",
+      "description": "The app derives one profile fact from the answers.",
+      "action": "add-fact",
+      "actor": "guide"
+    },
+    {
+      "id": "self-confirm-fact",
+      "name": "Confirm a fact",
+      "description": "The person confirms a fact.",
+      "action": "confirm-fact",
+      "actor": "self"
+    },
+    {
+      "id": "self-remove-fact",
+      "name": "Remove a fact",
+      "description": "The person removes a fact.",
+      "action": "remove-fact",
+      "actor": "self"
+    },
+    {
+      "id": "guide-map-score",
+      "name": "Map a score",
+      "description": "The app places one imported score.",
+      "action": "map-score",
+      "actor": "guide"
+    },
+    {
+      "id": "guide-map-fact",
+      "name": "Map a fact",
+      "description": "The app places one imported finding.",
+      "action": "map-fact",
+      "actor": "guide"
+    },
+    {
+      "id": "guide-attach-answers",
+      "name": "Attach item answers",
+      "description": "The app creates an assessment for imported item answers.",
+      "action": "attach-answers",
+      "actor": "guide"
+    },
+    {
+      "id": "guide-answer-item",
+      "name": "Record an imported answer",
+      "description": "The app records one imported item answer.",
+      "action": "answer-item",
+      "actor": "guide"
+    },
+    {
+      "id": "guide-complete-assessment",
+      "name": "Finish imported answers",
+      "description": "The app finishes the imported assessment so it is scored.",
+      "action": "complete-assessment",
+      "actor": "guide"
+    },
+    {
+      "id": "guide-finish-mapping",
+      "name": "Finish mapping",
+      "description": "The app finishes placing the import.",
+      "action": "finish-mapping",
+      "actor": "guide"
+    },
+    {
+      "id": "self-accept-import",
+      "name": "Add to my profile",
+      "description": "The person keeps the import.",
+      "action": "accept-import",
+      "actor": "self"
+    },
+    {
+      "id": "self-discard-import",
+      "name": "Discard import",
+      "description": "The person sets the import aside.",
+      "action": "discard-import",
+      "actor": "self"
+    },
+    {
+      "id": "guide-finish-facts",
+      "name": "Finish profile facts",
+      "description": "The app finishes adding facts.",
+      "action": "finish-facts",
+      "actor": "guide"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "getting-started",
+      "name": "Getting started",
+      "description": "From first open to exploring.",
+      "initial": "confirm-basics",
+      "mainPath": [
+        "confirm-basics",
+        "started"
+      ],
+      "states": [
+        {
+          "id": "confirm-basics",
+          "name": "Confirm the basics",
+          "operations": [
+            "self-finish-onboarding"
+          ],
+          "transitions": [
+            {
+              "on": "self-finish-onboarding",
+              "to": "started"
+            }
+          ]
+        },
+        {
+          "id": "started",
+          "name": "Started",
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "take-assessment",
+      "name": "Take a questionnaire",
+      "description": "One sitting: answer, score, show results.",
+      "initial": "answer-items",
+      "mainPath": [
+        "answer-items",
+        "score-answers",
+        "results-ready"
+      ],
+      "states": [
+        {
+          "id": "answer-items",
+          "name": "Answer the items",
+          "operations": [
+            "self-answer-item",
+            "self-complete-assessment",
+            "self-abandon-assessment"
+          ],
+          "transitions": [
+            {
+              "on": "self-complete-assessment",
+              "to": "score-answers"
+            },
+            {
+              "on": "self-abandon-assessment",
+              "to": "stopped"
+            }
+          ]
+        },
+        {
+          "id": "score-answers",
+          "name": "Score the answers",
+          "operations": [
+            "guide-add-score",
+            "guide-publish-results"
+          ],
+          "transitions": [
+            {
+              "on": "guide-publish-results",
+              "to": "results-ready"
+            }
+          ]
+        },
+        {
+          "id": "results-ready",
+          "name": "Results ready",
+          "final": true
+        },
+        {
+          "id": "stopped",
+          "name": "Stopped",
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "invite-rater",
+      "name": "See how you're seen (mock)",
+      "description": "Invite a circle member to describe you. The rater is simulated on this device in the prototype.",
+      "initial": "prepare-invite",
+      "mainPath": [
+        "prepare-invite",
+        "await-rating",
+        "rated"
+      ],
+      "states": [
+        {
+          "id": "prepare-invite",
+          "name": "Prepare the invite",
+          "operations": [
+            "self-send-invite",
+            "self-withdraw-invite"
+          ],
+          "transitions": [
+            {
+              "on": "self-send-invite",
+              "to": "await-rating"
+            },
+            {
+              "on": "self-withdraw-invite",
+              "to": "withdrawn"
+            }
+          ]
+        },
+        {
+          "id": "await-rating",
+          "name": "Await the rating",
+          "operations": [
+            "rater-record-rating",
+            "rater-finish-rating",
+            "self-withdraw-invite"
+          ],
+          "transitions": [
+            {
+              "on": "rater-finish-rating",
+              "to": "rated"
+            },
+            {
+              "on": "self-withdraw-invite",
+              "to": "withdrawn"
+            }
+          ]
+        },
+        {
+          "id": "rated",
+          "name": "Rated",
+          "final": true
+        },
+        {
+          "id": "withdrawn",
+          "name": "Withdrawn",
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "name": "Repair plan",
+      "description": "From noticing a pattern to practicing a better response.",
+      "initial": "draft-plan",
+      "mainPath": [
+        "draft-plan",
+        "practice-plan",
+        "retired"
+      ],
+      "states": [
+        {
+          "id": "draft-plan",
+          "name": "Draft the plan",
+          "operations": [
+            "self-start-practicing",
+            "self-retire-plan"
+          ],
+          "transitions": [
+            {
+              "on": "self-start-practicing",
+              "to": "practice-plan"
+            },
+            {
+              "on": "self-retire-plan",
+              "to": "retired"
+            }
+          ]
+        },
+        {
+          "id": "practice-plan",
+          "name": "Practice the plan",
+          "operations": [
+            "self-retire-plan"
+          ],
+          "transitions": [
+            {
+              "on": "self-retire-plan",
+              "to": "retired"
+            }
+          ]
+        },
+        {
+          "id": "retired",
+          "name": "Retired",
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "summit",
+      "name": "Climb a summit",
+      "description": "A growth goal from draft to summit, with rests and the freedom to choose another route.",
+      "initial": "plan-route",
+      "mainPath": [
+        "plan-route",
+        "climb",
+        "summit-reached"
+      ],
+      "states": [
+        {
+          "id": "plan-route",
+          "name": "Plan the route",
+          "operations": [
+            "self-start-climb",
+            "self-release-summit"
+          ],
+          "transitions": [
+            {
+              "on": "self-start-climb",
+              "to": "climb"
+            },
+            {
+              "on": "self-release-summit",
+              "to": "released"
+            }
+          ]
+        },
+        {
+          "id": "climb",
+          "name": "Climb",
+          "operations": [
+            "self-log-summit-progress",
+            "self-pause-climb",
+            "self-reach-summit",
+            "self-release-summit"
+          ],
+          "transitions": [
+            {
+              "on": "self-reach-summit",
+              "to": "summit-reached"
+            },
+            {
+              "on": "self-pause-climb",
+              "to": "rest"
+            },
+            {
+              "on": "self-release-summit",
+              "to": "released"
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "operations": [
+            "self-resume-climb",
+            "self-release-summit"
+          ],
+          "transitions": [
+            {
+              "on": "self-resume-climb",
+              "to": "climb"
+            },
+            {
+              "on": "self-release-summit",
+              "to": "released"
+            }
+          ]
+        },
+        {
+          "id": "summit-reached",
+          "name": "Summit reached",
+          "final": true
+        },
+        {
+          "id": "released",
+          "name": "Released",
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "guided-sequence",
+      "name": "Answer a guided sequence",
+      "description": "Questions asked inline, one at a time; finished answers become profile facts the person confirms or removes.",
+      "initial": "answer-questions",
+      "mainPath": [
+        "answer-questions",
+        "derive-facts",
+        "facts-added"
+      ],
+      "states": [
+        {
+          "id": "answer-questions",
+          "name": "Answer the questions",
+          "operations": [
+            "self-answer-question",
+            "self-complete-guided-session",
+            "self-abandon-guided-session"
+          ],
+          "transitions": [
+            {
+              "on": "self-complete-guided-session",
+              "to": "derive-facts"
+            },
+            {
+              "on": "self-abandon-guided-session",
+              "to": "stopped"
+            }
+          ]
+        },
+        {
+          "id": "derive-facts",
+          "name": "Derive profile facts",
+          "operations": [
+            "guide-add-fact",
+            "guide-finish-facts"
+          ],
+          "transitions": [
+            {
+              "on": "guide-finish-facts",
+              "to": "facts-added"
+            }
+          ]
+        },
+        {
+          "id": "facts-added",
+          "name": "Facts added",
+          "final": true
+        },
+        {
+          "id": "stopped",
+          "name": "Stopped",
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "import-results",
+      "name": "Import results from another test",
+      "description": "Bring results in, place them on the map by framework and evidence tier, then let the person keep or discard them. Simulated in the prototype.",
+      "initial": "map-results",
+      "mainPath": [
+        "map-results",
+        "review-import",
+        "in-profile"
+      ],
+      "states": [
+        {
+          "id": "map-results",
+          "name": "Map the results",
+          "operations": [
+            "guide-map-score",
+            "guide-map-fact",
+            "guide-attach-answers",
+            "guide-finish-mapping",
+            "self-discard-import"
+          ],
+          "transitions": [
+            {
+              "on": "guide-finish-mapping",
+              "to": "review-import"
+            },
+            {
+              "on": "self-discard-import",
+              "to": "discarded"
+            }
+          ]
+        },
+        {
+          "id": "review-import",
+          "name": "Review the import",
+          "operations": [
+            "self-accept-import",
+            "self-discard-import"
+          ],
+          "transitions": [
+            {
+              "on": "self-accept-import",
+              "to": "in-profile"
+            },
+            {
+              "on": "self-discard-import",
+              "to": "discarded"
+            }
+          ]
+        },
+        {
+          "id": "in-profile",
+          "name": "In your profile",
+          "final": true
+        },
+        {
+          "id": "discarded",
+          "name": "Discarded",
+          "final": true
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "finish-getting-started-first",
+      "description": "Finish getting started before using the rest of Revelant.",
+      "target": "revelant/profile",
+      "actions": [
+        "start-assessment",
+        "log-check-in",
+        "add-circle-member",
+        "add-life-role",
+        "plan-small-step",
+        "draft-summit",
+        "write-rest-stop",
+        "draft-repair-plan",
+        "start-guided-session",
+        "import-result"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "eq",
+        "value": "onboarding"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "answers-run-one-to-five",
+      "description": "Answers go from 1 (very inaccurate) to 5 (very accurate).",
+      "target": "revelant/assessment",
+      "actions": [
+        "answer-item"
+      ],
+      "when": {
+        "anyOf": [
+          {
+            "subject": "input",
+            "path": "value",
+            "op": "lt",
+            "value": 1
+          },
+          {
+            "subject": "input",
+            "path": "value",
+            "op": "gt",
+            "value": 5
+          }
+        ]
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "answer-only-while-in-progress",
+      "description": "This questionnaire is finished, so its answers can't change. Start a new one to answer again.",
+      "target": "revelant/assessment",
+      "actions": [
+        "answer-item"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "neq",
+        "value": "in-progress"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "score-only-completed-assessments",
+      "description": "Scores are added only to a finished questionnaire.",
+      "target": "revelant/assessment",
+      "actions": [
+        "add-score"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "neq",
+        "value": "completed"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "scores-run-zero-to-hundred",
+      "description": "Scores run from 0 to 100.",
+      "actions": [
+        "add-score",
+        "record-rating",
+        "map-score"
+      ],
+      "when": {
+        "anyOf": [
+          {
+            "subject": "input",
+            "path": "value",
+            "op": "lt",
+            "value": 0
+          },
+          {
+            "subject": "input",
+            "path": "value",
+            "op": "gt",
+            "value": 100
+          }
+        ]
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "self-scores-are-labeled-self",
+      "description": "Scores from your own questionnaire are labeled as your view.",
+      "target": "revelant/assessment",
+      "actions": [
+        "add-score"
+      ],
+      "when": {
+        "subject": "input",
+        "path": "source",
+        "op": "neq",
+        "value": "self"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "rater-scores-are-labeled-other",
+      "description": "Scores from an invited person are labeled as their view of you.",
+      "target": "revelant/rater-invite",
+      "actions": [
+        "record-rating"
+      ],
+      "when": {
+        "subject": "input",
+        "path": "source",
+        "op": "neq",
+        "value": "invited-other"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "rate-only-while-awaiting",
+      "description": "This invitation isn't open for answers.",
+      "target": "revelant/rater-invite",
+      "actions": [
+        "record-rating"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "neq",
+        "value": "awaiting"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "invite-only-active-members",
+      "description": "Only people currently in your circle can be invited.",
+      "target": "revelant/circle-member",
+      "actions": [
+        "invite-to-rate"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "neq",
+        "value": "active"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "check-in-scales-run-one-to-five",
+      "description": "Mood, energy and stress go from 1 to 5.",
+      "target": "revelant/profile",
+      "actions": [
+        "log-check-in"
+      ],
+      "when": {
+        "anyOf": [
+          {
+            "subject": "input",
+            "path": "mood",
+            "op": "lt",
+            "value": 1
+          },
+          {
+            "subject": "input",
+            "path": "mood",
+            "op": "gt",
+            "value": 5
+          },
+          {
+            "subject": "input",
+            "path": "energy",
+            "op": "lt",
+            "value": 1
+          },
+          {
+            "subject": "input",
+            "path": "energy",
+            "op": "gt",
+            "value": 5
+          },
+          {
+            "subject": "input",
+            "path": "stress",
+            "op": "lt",
+            "value": 1
+          },
+          {
+            "subject": "input",
+            "path": "stress",
+            "op": "gt",
+            "value": 5
+          }
+        ]
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "role-scales-run-one-to-five",
+      "description": "Demand and support go from 1 to 5.",
+      "target": "revelant/profile",
+      "actions": [
+        "add-life-role"
+      ],
+      "when": {
+        "anyOf": [
+          {
+            "subject": "input",
+            "path": "demand",
+            "op": "lt",
+            "value": 1
+          },
+          {
+            "subject": "input",
+            "path": "demand",
+            "op": "gt",
+            "value": 5
+          },
+          {
+            "subject": "input",
+            "path": "support",
+            "op": "lt",
+            "value": 1
+          },
+          {
+            "subject": "input",
+            "path": "support",
+            "op": "gt",
+            "value": 5
+          }
+        ]
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "closeness-runs-one-to-five",
+      "description": "Closeness goes from 1 to 5.",
+      "target": "revelant/profile",
+      "actions": [
+        "add-circle-member"
+      ],
+      "when": {
+        "anyOf": [
+          {
+            "subject": "input",
+            "path": "closeness",
+            "op": "lt",
+            "value": 1
+          },
+          {
+            "subject": "input",
+            "path": "closeness",
+            "op": "gt",
+            "value": 5
+          }
+        ]
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "log-progress-while-climbing",
+      "description": "Progress is logged while you're climbing. Start or resume the climb first.",
+      "target": "revelant/goal",
+      "actions": [
+        "log-summit-progress"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "neq",
+        "value": "active"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "tier-c-never-scores",
+      "description": "Results from frameworks with limited evidence are shown as language for reflection, not as scores.",
+      "target": "revelant/external-result",
+      "actions": [
+        "map-score"
+      ],
+      "when": {
+        "subject": "input",
+        "path": "tier",
+        "op": "eq",
+        "value": "C"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "imported-scores-are-labeled-imported",
+      "description": "Scores from another test are labeled as imported.",
+      "target": "revelant/external-result",
+      "actions": [
+        "map-score"
+      ],
+      "when": {
+        "subject": "input",
+        "path": "source",
+        "op": "neq",
+        "value": "imported"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "imported-facts-are-labeled-imported",
+      "description": "Findings from another test are labeled as imported.",
+      "target": "revelant/external-result",
+      "actions": [
+        "map-fact"
+      ],
+      "when": {
+        "subject": "input",
+        "path": "source",
+        "op": "neq",
+        "value": "imported"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "guided-facts-are-labeled-guided",
+      "description": "Facts from your answers are labeled as guided reflection.",
+      "target": "revelant/guided-session",
+      "actions": [
+        "add-fact"
+      ],
+      "when": {
+        "subject": "input",
+        "path": "source",
+        "op": "neq",
+        "value": "guided"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "map-only-while-received",
+      "description": "This import has already been reviewed.",
+      "target": "revelant/external-result",
+      "actions": [
+        "map-score",
+        "map-fact",
+        "attach-answers"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "neq",
+        "value": "received"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "attached-answers-are-imported",
+      "description": "Answers attached to an import are marked as imported.",
+      "target": "revelant/external-result",
+      "actions": [
+        "attach-answers"
+      ],
+      "when": {
+        "subject": "input",
+        "path": "origin",
+        "op": "neq",
+        "value": "imported"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "answer-guided-only-while-in-progress",
+      "description": "This sequence is finished, so its answers can't change. Start it again to answer anew.",
+      "target": "revelant/guided-session",
+      "actions": [
+        "answer-question"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "neq",
+        "value": "in-progress"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "guided-ratings-run-one-to-five",
+      "description": "Ratings go from 1 to 5.",
+      "target": "revelant/guided-session",
+      "actions": [
+        "answer-question"
+      ],
+      "when": {
+        "anyOf": [
+          {
+            "subject": "input",
+            "path": "rating",
+            "op": "lt",
+            "value": 1
+          },
+          {
+            "subject": "input",
+            "path": "rating",
+            "op": "gt",
+            "value": 5
+          }
+        ]
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "facts-only-from-finished-sequences",
+      "description": "Facts are added only from a finished sequence.",
+      "target": "revelant/guided-session",
+      "actions": [
+        "add-fact"
+      ],
+      "when": {
+        "subject": "target",
+        "path": "status",
+        "op": "neq",
+        "value": "completed"
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    },
+    {
+      "id": "guided-facts-carry-no-tier",
+      "description": "Facts from your own answers are self-description, not a validated measure, so they carry no evidence tier.",
+      "target": "revelant/guided-session",
+      "actions": [
+        "add-fact"
+      ],
+      "when": {
+        "subject": "input",
+        "path": "tier",
+        "op": "in",
+        "value": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "effect": {
+        "effect": "deny"
+      }
+    }
+  ],
+  "defaults": [
+    {
+      "default": "allow"
+    }
+  ]
+}

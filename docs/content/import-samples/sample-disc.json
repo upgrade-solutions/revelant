@@ -1,0 +1,12 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "disc",
+  "provider": "A workplace style assessment from a past job",
+  "takenAt": "2024-04-08",
+  "summary": "S/C style",
+  "type": {
+    "code": "S/C"
+  }
+}

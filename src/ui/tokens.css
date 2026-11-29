@@ -1,0 +1,88 @@
+/* Brand tokens: docs/model-notes.md → Brand, CLAUDE.md Rule 4. */
+:root {
+  --core: #e9785d;
+  --circle: #f2c66d;
+  --context: #7c86b8;
+  --course: #4e9a86;
+  --core-tint: #fbe4dc;
+  --circle-tint: #fcf1d9;
+  --context-tint: #e5e7f3;
+  --course-tint: #dcede8;
+  /* Darker shades for text on light backgrounds (4.5:1 on cream). */
+  --core-ink: #b4472e;
+  --circle-ink: #8a6512;
+  --context-ink: #4b548a;
+  --course-ink: #2f6b5b;
+
+  --navy: #141a33;
+  --cream: #faf7f2;
+  --muted: #4a5068;
+  --line: #ece6dc;
+  --surface: #ffffff;
+  --highlight-gray: #e2dcd1;
+  --danger: #a8341f;
+
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-brand: 'DM Sans', var(--font-ui);
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --column: 440px;
+  --tabbar-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--context);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

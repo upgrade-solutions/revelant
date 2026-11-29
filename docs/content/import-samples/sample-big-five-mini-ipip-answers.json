@@ -1,0 +1,94 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "big-five",
+  "provider": "Another app that uses the Mini-IPIP",
+  "takenAt": "2026-09-14",
+  "summary": "Mini-IPIP answers (20 items)",
+  "answers": {
+    "instrument": "mini-ipip",
+    "items": [
+      {
+        "itemId": "mini-ipip-01",
+        "value": 2
+      },
+      {
+        "itemId": "mini-ipip-02",
+        "value": 5
+      },
+      {
+        "itemId": "mini-ipip-03",
+        "value": 4
+      },
+      {
+        "itemId": "mini-ipip-04",
+        "value": 3
+      },
+      {
+        "itemId": "mini-ipip-05",
+        "value": 5
+      },
+      {
+        "itemId": "mini-ipip-06",
+        "value": 4
+      },
+      {
+        "itemId": "mini-ipip-07",
+        "value": 1
+      },
+      {
+        "itemId": "mini-ipip-08",
+        "value": 2
+      },
+      {
+        "itemId": "mini-ipip-09",
+        "value": 3
+      },
+      {
+        "itemId": "mini-ipip-10",
+        "value": 1
+      },
+      {
+        "itemId": "mini-ipip-11",
+        "value": 2
+      },
+      {
+        "itemId": "mini-ipip-12",
+        "value": 4
+      },
+      {
+        "itemId": "mini-ipip-13",
+        "value": 4
+      },
+      {
+        "itemId": "mini-ipip-14",
+        "value": 3
+      },
+      {
+        "itemId": "mini-ipip-15",
+        "value": 2
+      },
+      {
+        "itemId": "mini-ipip-16",
+        "value": 4
+      },
+      {
+        "itemId": "mini-ipip-17",
+        "value": 1
+      },
+      {
+        "itemId": "mini-ipip-18",
+        "value": 2
+      },
+      {
+        "itemId": "mini-ipip-19",
+        "value": 3
+      },
+      {
+        "itemId": "mini-ipip-20",
+        "value": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "via",
+  "provider": "A character strengths survey",
+  "takenAt": "2026-05-11",
+  "summary": "Top 5: Curiosity, Fairness, Perseverance, Kindness, Love of learning",
+  "themes": [
+    "Curiosity",
+    "Fairness",
+    "Perseverance",
+    "Kindness",
+    "Love of learning"
+  ]
+}

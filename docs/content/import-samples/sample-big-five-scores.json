@@ -1,0 +1,36 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "big-five",
+  "provider": "A free online Big Five test",
+  "takenAt": "2026-06-02",
+  "summary": "Openness 78, Conscientiousness 61, Extraversion 34, Agreeableness 80, Neuroticism 47",
+  "scores": [
+    {
+      "construct": "openness",
+      "value": 78,
+      "scale": "0-100"
+    },
+    {
+      "construct": "conscientiousness",
+      "value": 61,
+      "scale": "0-100"
+    },
+    {
+      "construct": "extraversion",
+      "value": 34,
+      "scale": "0-100"
+    },
+    {
+      "construct": "agreeableness",
+      "value": 80,
+      "scale": "0-100"
+    },
+    {
+      "construct": "neuroticism",
+      "value": 47,
+      "scale": "0-100"
+    }
+  ]
+}

@@ -1,0 +1,1087 @@
+{
+  "dna": "structure/v1",
+  "id": "revelant",
+  "name": "Revelant",
+  "description": "Personal Intelligence: one person's snapshots across Within, Between and Around, and their path Through time. Everything here belongs to the one person using the app on their own device.",
+  "entities": [
+    {
+      "id": "profile",
+      "name": "Profile",
+      "description": "The person using Revelant on this device. One per device. The root that every other record hangs from.",
+      "attributes": [
+        {
+          "name": "displayName",
+          "type": "string",
+          "required": false,
+          "key": true,
+          "description": "What the person wants to be called. Optional."
+        },
+        {
+          "name": "ageConfirmed",
+          "type": "boolean",
+          "required": false,
+          "description": "The person confirmed they are 18 or older."
+        },
+        {
+          "name": "noticeAcknowledged",
+          "type": "boolean",
+          "required": false,
+          "description": "The person read that Revelant is not therapy and that data stays on this device."
+        },
+        {
+          "name": "isSample",
+          "type": "boolean",
+          "required": false,
+          "description": "This profile was loaded from sample data for exploring."
+        },
+        {
+          "name": "startedAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "onboarding",
+            "active"
+          ],
+          "initial": "onboarding"
+        }
+      ]
+    },
+    {
+      "id": "assessment",
+      "name": "Assessment",
+      "description": "One sitting of one questionnaire (instrument). Produces item responses, then scores.",
+      "attributes": [
+        {
+          "name": "instrument",
+          "type": "enum",
+          "values": [
+            "mini-ipip"
+          ],
+          "key": true,
+          "description": "Which questionnaire. Only public-domain IPIP instruments in the prototype."
+        },
+        {
+          "name": "startedAt",
+          "type": "datetime",
+          "required": false,
+          "key": true
+        },
+        {
+          "name": "completedAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "origin",
+          "type": "enum",
+          "values": [
+            "taken-here",
+            "imported"
+          ],
+          "required": false,
+          "description": "Taken in Revelant, or answers imported from another app that used the same open instrument. Treat a missing value as taken-here."
+        },
+        {
+          "name": "result",
+          "type": "reference",
+          "entity": "external-result",
+          "required": false,
+          "description": "The import these answers came from, when origin is imported."
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "in-progress",
+            "completed",
+            "scored",
+            "abandoned"
+          ],
+          "initial": "in-progress"
+        }
+      ]
+    },
+    {
+      "id": "item-response",
+      "name": "Item response",
+      "description": "The answer to one questionnaire item.",
+      "attributes": [
+        {
+          "name": "assessment",
+          "type": "reference",
+          "entity": "assessment"
+        },
+        {
+          "name": "itemId",
+          "type": "string",
+          "key": true,
+          "description": "The item's id in the instrument's content file, for example mini-ipip-01."
+        },
+        {
+          "name": "value",
+          "type": "integer",
+          "key": true,
+          "description": "1 (very inaccurate) to 5 (very accurate), before reverse keying."
+        }
+      ]
+    },
+    {
+      "id": "score",
+      "name": "Score",
+      "description": "One measured construct placed on the Revelant grid, with where it came from and how much weight it carries.",
+      "attributes": [
+        {
+          "name": "construct",
+          "type": "string",
+          "key": true,
+          "description": "The framework's own construct name, for example extraversion."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "key": true,
+          "description": "0 to 100."
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "self",
+            "invited-other",
+            "check-ins",
+            "imported"
+          ],
+          "key": true
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ]
+        },
+        {
+          "name": "layer",
+          "type": "enum",
+          "values": [
+            "state",
+            "trait",
+            "adaptation",
+            "narrative"
+          ]
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "framework",
+          "type": "string",
+          "description": "For example Big Five (Mini-IPIP)."
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "description": "Evidence tier from meta-model v2 section 5."
+        },
+        {
+          "name": "rangeLow",
+          "type": "number",
+          "required": false,
+          "description": "Low end of the usual range, when known (for example from check-ins)."
+        },
+        {
+          "name": "rangeHigh",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "scoredAt",
+          "type": "datetime"
+        },
+        {
+          "name": "assessment",
+          "type": "reference",
+          "entity": "assessment",
+          "required": false
+        },
+        {
+          "name": "invite",
+          "type": "reference",
+          "entity": "rater-invite",
+          "required": false
+        },
+        {
+          "name": "result",
+          "type": "reference",
+          "entity": "external-result",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "insight",
+      "name": "Insight",
+      "description": "A plain-language statement about the person, always tied to the data behind it, its direction on the signal loop and how sure Revelant is.",
+      "attributes": [
+        {
+          "name": "text",
+          "type": "string",
+          "key": true
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ],
+          "key": true
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "direction",
+          "type": "enum",
+          "values": [
+            "inward",
+            "outward",
+            "interpretation"
+          ]
+        },
+        {
+          "name": "confidence",
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "key": true
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "sourceNote",
+          "type": "string",
+          "description": "What the insight rests on, in plain words, for example: Mini-IPIP, 4 items, you scored 78."
+        },
+        {
+          "name": "templateId",
+          "type": "string",
+          "description": "The insight template that produced it."
+        },
+        {
+          "name": "score",
+          "type": "reference",
+          "entity": "score",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "new",
+            "kept",
+            "dismissed"
+          ],
+          "initial": "new"
+        }
+      ]
+    },
+    {
+      "id": "check-in",
+      "name": "Check-in",
+      "description": "A Today check-in: one moment of State, plus the situation as the person sees it.",
+      "attributes": [
+        {
+          "name": "moment",
+          "type": "datetime",
+          "key": true
+        },
+        {
+          "name": "mood",
+          "type": "integer",
+          "key": true,
+          "description": "1 to 5."
+        },
+        {
+          "name": "energy",
+          "type": "integer",
+          "key": true,
+          "description": "1 to 5."
+        },
+        {
+          "name": "stress",
+          "type": "integer",
+          "description": "1 to 5."
+        },
+        {
+          "name": "setting",
+          "type": "enum",
+          "values": [
+            "work",
+            "home",
+            "social",
+            "alone",
+            "out-and-about"
+          ]
+        },
+        {
+          "name": "situationTags",
+          "type": "enum",
+          "many": true,
+          "required": false,
+          "values": [
+            "duty",
+            "intellect",
+            "adversity",
+            "mating",
+            "positivity",
+            "negativity",
+            "deception",
+            "sociality"
+          ],
+          "description": "DIAMONDS situation characteristics. UI copy uses plain words (mating shows as romance)."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "circle-member",
+      "name": "Circle member",
+      "description": "Someone in the person's circle. Exists only on this device; the member never sees it.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "key": true
+        },
+        {
+          "name": "relationship",
+          "type": "enum",
+          "values": [
+            "partner",
+            "family",
+            "friend",
+            "colleague",
+            "other"
+          ],
+          "key": true
+        },
+        {
+          "name": "closeness",
+          "type": "integer",
+          "required": false,
+          "description": "1 to 5."
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "active",
+            "removed"
+          ],
+          "initial": "active"
+        }
+      ]
+    },
+    {
+      "id": "rater-invite",
+      "name": "Rater invite",
+      "description": "An invitation for a circle member to describe the person. Mocked in the prototype: the rater's answers are simulated on this device.",
+      "attributes": [
+        {
+          "name": "member",
+          "type": "reference",
+          "entity": "circle-member",
+          "key": true
+        },
+        {
+          "name": "instrument",
+          "type": "enum",
+          "values": [
+            "mini-ipip"
+          ],
+          "key": true
+        },
+        {
+          "name": "sentAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "isMock",
+          "type": "boolean",
+          "description": "Always true in the prototype."
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "drafted",
+            "awaiting",
+            "completed",
+            "withdrawn"
+          ],
+          "initial": "drafted"
+        }
+      ]
+    },
+    {
+      "id": "repair-plan",
+      "name": "Repair plan",
+      "description": "A conflict-and-repair pattern the person notices, with an if-then plan for what to do differently.",
+      "attributes": [
+        {
+          "name": "pattern",
+          "type": "string",
+          "key": true,
+          "description": "What tends to happen, in the person's words."
+        },
+        {
+          "name": "ifCue",
+          "type": "string",
+          "description": "If ..."
+        },
+        {
+          "name": "thenAction",
+          "type": "string",
+          "description": "then I will ..."
+        },
+        {
+          "name": "member",
+          "type": "reference",
+          "entity": "circle-member",
+          "required": false,
+          "key": true
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "drafting",
+            "practicing",
+            "retired"
+          ],
+          "initial": "drafting"
+        }
+      ]
+    },
+    {
+      "id": "life-role",
+      "name": "Life role",
+      "description": "A role or commitment in the person's current season (Context), with how much it asks and how much support comes with it.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "key": true
+        },
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "work",
+            "family",
+            "community",
+            "self",
+            "other"
+          ],
+          "key": true
+        },
+        {
+          "name": "demand",
+          "type": "integer",
+          "description": "1 to 5: how much it asks of you."
+        },
+        {
+          "name": "support",
+          "type": "integer",
+          "description": "1 to 5: how much support you have in it."
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "active",
+            "ended"
+          ],
+          "initial": "active"
+        }
+      ]
+    },
+    {
+      "id": "small-step",
+      "name": "Small step",
+      "description": "Context's This week: the situation the person is facing and one small step for it.",
+      "attributes": [
+        {
+          "name": "weekOf",
+          "type": "datetime",
+          "key": true
+        },
+        {
+          "name": "situation",
+          "type": "string",
+          "key": true
+        },
+        {
+          "name": "step",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "planned",
+            "done",
+            "skipped"
+          ],
+          "initial": "planned"
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "name": "Summit",
+      "description": "A growth goal the person chooses, set per dimension and direction and written as an if-then plan.",
+      "attributes": [
+        {
+          "name": "title",
+          "type": "string",
+          "key": true
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around"
+          ],
+          "key": true
+        },
+        {
+          "name": "direction",
+          "type": "enum",
+          "values": [
+            "inward",
+            "outward"
+          ]
+        },
+        {
+          "name": "zone",
+          "type": "enum",
+          "values": [
+            "well-worn",
+            "own-path"
+          ],
+          "key": true,
+          "description": "Well-worn path (evidence-backed) or own path (exploration)."
+        },
+        {
+          "name": "ifCue",
+          "type": "string"
+        },
+        {
+          "name": "thenAction",
+          "type": "string"
+        },
+        {
+          "name": "reviewAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "evidenceNote",
+          "type": "string",
+          "required": false,
+          "description": "Plain-language note on the evidence for a well-worn path."
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "drafting",
+            "active",
+            "paused",
+            "reached",
+            "released"
+          ],
+          "initial": "drafting"
+        }
+      ]
+    },
+    {
+      "id": "goal-check-in",
+      "name": "Summit check-in",
+      "description": "A quick record of how the if-then plan went.",
+      "attributes": [
+        {
+          "name": "goal",
+          "type": "reference",
+          "entity": "goal",
+          "key": true
+        },
+        {
+          "name": "moment",
+          "type": "datetime",
+          "key": true
+        },
+        {
+          "name": "progress",
+          "type": "enum",
+          "values": [
+            "not-yet",
+            "partly",
+            "did-it"
+          ],
+          "key": true
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "rest-stop",
+      "name": "Rest stop",
+      "description": "The weekly reflection: look back at the stretch behind, plan the next one.",
+      "attributes": [
+        {
+          "name": "weekOf",
+          "type": "datetime",
+          "key": true
+        },
+        {
+          "name": "wentWell",
+          "type": "string"
+        },
+        {
+          "name": "wasHard",
+          "type": "string"
+        },
+        {
+          "name": "nextStretch",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "guided-session",
+      "name": "Guided session",
+      "description": "One run through a guided sequence of questions, asked inline in the app, that builds out the personal intelligence profile.",
+      "attributes": [
+        {
+          "name": "sequence",
+          "type": "string",
+          "key": true,
+          "description": "The sequence id in docs/content/guided-sequences.md, for example within-what-matters."
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ],
+          "key": true
+        },
+        {
+          "name": "startedAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "in-progress",
+            "completed",
+            "profiled",
+            "abandoned"
+          ],
+          "initial": "in-progress"
+        }
+      ]
+    },
+    {
+      "id": "guided-answer",
+      "name": "Guided answer",
+      "description": "The answer to one guided question: a choice, several choices, a 1\u20135 rating or a few words.",
+      "attributes": [
+        {
+          "name": "session",
+          "type": "reference",
+          "entity": "guided-session"
+        },
+        {
+          "name": "questionId",
+          "type": "string",
+          "key": true
+        },
+        {
+          "name": "choices",
+          "type": "string",
+          "many": true,
+          "required": false,
+          "key": true,
+          "description": "Option ids picked, for single- and multi-choice questions."
+        },
+        {
+          "name": "rating",
+          "type": "integer",
+          "required": false,
+          "description": "1 to 5, for scale questions."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "description": "Free text, for open questions."
+        },
+        {
+          "name": "skipped",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "profile-fact",
+      "name": "Profile fact",
+      "description": "A non-numeric piece of the personal intelligence profile, placed on the grid with its source, tier and confidence: a value someone chose, an imported Enneagram type, a relationship story. Anything with tier C, or from a guided reflection, is language for reflection, never a measurement.",
+      "attributes": [
+        {
+          "name": "statement",
+          "type": "string",
+          "key": true,
+          "description": "The fact in plain words, as the person will read it."
+        },
+        {
+          "name": "dimension",
+          "type": "enum",
+          "values": [
+            "within",
+            "between",
+            "around",
+            "through"
+          ],
+          "key": true
+        },
+        {
+          "name": "layer",
+          "type": "enum",
+          "values": [
+            "state",
+            "trait",
+            "adaptation",
+            "narrative"
+          ]
+        },
+        {
+          "name": "component",
+          "type": "enum",
+          "values": [
+            "state",
+            "dispositions",
+            "motivations-values-cognition",
+            "identity",
+            "interpersonal-orientation",
+            "relationship-story",
+            "situational-signature",
+            "roles-and-strategies",
+            "life-context-story"
+          ]
+        },
+        {
+          "name": "source",
+          "type": "enum",
+          "values": [
+            "guided",
+            "imported"
+          ],
+          "key": true
+        },
+        {
+          "name": "framework",
+          "type": "string",
+          "required": false,
+          "description": "Where it comes from, for example Enneagram (imported) or Revelant guided reflection."
+        },
+        {
+          "name": "tier",
+          "type": "enum",
+          "values": [
+            "A",
+            "B",
+            "C"
+          ],
+          "required": false,
+          "description": "Evidence tier of the framework. Omitted for guided reflections, which are self-description, not a validated measure."
+        },
+        {
+          "name": "confidence",
+          "type": "enum",
+          "values": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "name": "session",
+          "type": "reference",
+          "entity": "guided-session",
+          "required": false
+        },
+        {
+          "name": "result",
+          "type": "reference",
+          "entity": "external-result",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "proposed",
+            "confirmed",
+            "removed"
+          ],
+          "initial": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "external-result",
+      "name": "External result",
+      "description": "Results (and, for open instruments, item answers) the person brings in from another personality test. Simulated in the prototype: nothing is fetched or verified.",
+      "attributes": [
+        {
+          "name": "framework",
+          "type": "enum",
+          "values": [
+            "big-five",
+            "hexaco",
+            "mbti-style",
+            "enneagram",
+            "disc",
+            "cliftonstrengths",
+            "via",
+            "attachment",
+            "other"
+          ],
+          "key": true
+        },
+        {
+          "name": "providerName",
+          "type": "string",
+          "required": false,
+          "key": true,
+          "description": "Where the person took it, as they name it."
+        },
+        {
+          "name": "format",
+          "type": "enum",
+          "values": [
+            "file",
+            "paste",
+            "manual",
+            "sample"
+          ]
+        },
+        {
+          "name": "takenAt",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "description": "The result as entered, in short form, for example Type 4w5 or ENFP (E 62%)."
+        },
+        {
+          "name": "isSimulated",
+          "type": "boolean",
+          "description": "Always true in the prototype."
+        },
+        {
+          "name": "status",
+          "type": "state",
+          "states": [
+            "received",
+            "mapped",
+            "accepted",
+            "discarded"
+          ],
+          "initial": "received"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "assessment-has-response",
+      "name": "has response",
+      "description": "The answers given in one sitting.",
+      "from": "assessment",
+      "to": "item-response",
+      "cardinality": "one-to-many",
+      "attribute": "item-response.assessment"
+    },
+    {
+      "id": "assessment-yields-score",
+      "name": "yields",
+      "description": "Scores computed from a self-assessment.",
+      "from": "assessment",
+      "to": "score",
+      "cardinality": "one-to-many",
+      "attribute": "score.assessment"
+    },
+    {
+      "id": "invite-yields-score",
+      "name": "yields",
+      "description": "Scores from an invited rater's view.",
+      "from": "rater-invite",
+      "to": "score",
+      "cardinality": "one-to-many",
+      "attribute": "score.invite"
+    },
+    {
+      "id": "score-supports-insight",
+      "name": "supports",
+      "description": "The score an insight rests on.",
+      "from": "score",
+      "to": "insight",
+      "cardinality": "one-to-many",
+      "attribute": "insight.score"
+    },
+    {
+      "id": "member-receives-invite",
+      "name": "receives",
+      "description": "Invitations sent to a circle member.",
+      "from": "circle-member",
+      "to": "rater-invite",
+      "cardinality": "one-to-many",
+      "attribute": "rater-invite.member"
+    },
+    {
+      "id": "repair-plan-concerns-member",
+      "name": "concerns",
+      "description": "The person a repair plan is about, when it is about one person.",
+      "from": "repair-plan",
+      "to": "circle-member",
+      "cardinality": "many-to-one",
+      "attribute": "repair-plan.member"
+    },
+    {
+      "id": "goal-has-check-in",
+      "name": "has check-in",
+      "description": "Progress records for a summit.",
+      "from": "goal",
+      "to": "goal-check-in",
+      "cardinality": "one-to-many",
+      "attribute": "goal-check-in.goal"
+    },
+    {
+      "id": "session-has-answer",
+      "name": "has answer",
+      "description": "Answers given in one guided session.",
+      "from": "guided-session",
+      "to": "guided-answer",
+      "cardinality": "one-to-many",
+      "attribute": "guided-answer.session"
+    },
+    {
+      "id": "session-yields-fact",
+      "name": "yields",
+      "description": "Profile facts derived from a guided session.",
+      "from": "guided-session",
+      "to": "profile-fact",
+      "cardinality": "one-to-many",
+      "attribute": "profile-fact.session"
+    },
+    {
+      "id": "result-yields-score",
+      "name": "yields",
+      "description": "Scores mapped from an imported result.",
+      "from": "external-result",
+      "to": "score",
+      "cardinality": "one-to-many",
+      "attribute": "score.result"
+    },
+    {
+      "id": "result-yields-fact",
+      "name": "yields",
+      "description": "Profile facts mapped from an imported result.",
+      "from": "external-result",
+      "to": "profile-fact",
+      "cardinality": "one-to-many",
+      "attribute": "profile-fact.result"
+    },
+    {
+      "id": "result-carries-answers",
+      "name": "carries",
+      "description": "Item answers imported with a result, re-scored here with the open key.",
+      "from": "external-result",
+      "to": "assessment",
+      "cardinality": "one-to-many",
+      "attribute": "assessment.result"
+    }
+  ]
+}

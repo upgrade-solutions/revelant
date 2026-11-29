@@ -1,0 +1,31 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "other",
+  "provider": "Team Style Snapshot (fictional)",
+  "takenAt": "2026-10-20",
+  "summary": "5 answers from a team workshop quiz",
+  "qa": [
+    {
+      "question": "In meetings, I usually\u2026",
+      "answer": "Listen first and speak once I've thought it through"
+    },
+    {
+      "question": "When a plan changes at the last minute, I\u2026",
+      "answer": "Feel thrown at first, then adapt"
+    },
+    {
+      "question": "I do my best work when\u2026",
+      "answer": "I have a clear goal and room to figure out how"
+    },
+    {
+      "question": "Teammates come to me for\u2026",
+      "answer": "A calm second opinion"
+    },
+    {
+      "question": "Something I'm working on is\u2026",
+      "answer": "Speaking up sooner when I disagree"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "enneagram",
+  "provider": "An Enneagram quiz",
+  "takenAt": "2026-03-19",
+  "summary": "Type 4w5",
+  "type": {
+    "code": "4",
+    "wing": "5"
+  }
+}

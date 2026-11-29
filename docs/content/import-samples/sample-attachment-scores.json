@@ -1,0 +1,21 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "attachment",
+  "provider": "A relationship-style questionnaire",
+  "takenAt": "2026-07-30",
+  "summary": "Anxiety 3.1, Avoidance 2.4 (1\u20137)",
+  "scores": [
+    {
+      "construct": "attachment-anxiety",
+      "value": 3.1,
+      "scale": "1-7"
+    },
+    {
+      "construct": "attachment-avoidance",
+      "value": 2.4,
+      "scale": "1-7"
+    }
+  ]
+}

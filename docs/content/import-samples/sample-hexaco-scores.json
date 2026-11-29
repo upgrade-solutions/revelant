@@ -1,0 +1,41 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "hexaco",
+  "provider": "A HEXACO inventory, research version",
+  "takenAt": "2026-08-21",
+  "summary": "H 3.9, E 3.2, X 2.8, A 3.6, C 3.5, O 4.1 (1\u20135 means)",
+  "scores": [
+    {
+      "construct": "honesty-humility",
+      "value": 3.9,
+      "scale": "1-5"
+    },
+    {
+      "construct": "emotionality",
+      "value": 3.2,
+      "scale": "1-5"
+    },
+    {
+      "construct": "extraversion",
+      "value": 2.8,
+      "scale": "1-5"
+    },
+    {
+      "construct": "agreeableness",
+      "value": 3.6,
+      "scale": "1-5"
+    },
+    {
+      "construct": "conscientiousness",
+      "value": 3.5,
+      "scale": "1-5"
+    },
+    {
+      "construct": "openness",
+      "value": 4.1,
+      "scale": "1-5"
+    }
+  ]
+}

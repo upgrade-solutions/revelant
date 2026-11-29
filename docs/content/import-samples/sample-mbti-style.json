@@ -1,0 +1,19 @@
+{
+  "format": "revelant-import/v1",
+  "simulated": true,
+  "note": "Sample data for the Revelant prototype. Not a real person's results.",
+  "framework": "mbti-style",
+  "provider": "A four-letter type quiz",
+  "takenAt": "2025-11-02",
+  "summary": "INFJ (I 64%, N 71%, F 58%, J 55%)",
+  "type": {
+    "code": "INFJ",
+    "wing": null,
+    "leanings": {
+      "I": 64,
+      "N": 71,
+      "F": 58,
+      "J": 55
+    }
+  }
+}
